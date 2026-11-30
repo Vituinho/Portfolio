@@ -9,7 +9,7 @@ import TechLogo from '../ui/TechLogo';
 import { ArrowRight, Download, Globe, Award } from 'lucide-react';
 import Image from 'next/image';
 
-const primaryStack = ['TypeScript', 'Node.js', 'NestJS', 'Python', 'FastAPI', 'PostgreSQL', 'AWS'];
+const primaryStack = ['TypeScript', 'Node.js', 'NestJS', 'Next.js', 'Python', 'PostgreSQL', 'AWS', 'Docker'];
 
 const lineVar = (domain: StackDomain) => `var(--line-${domain})`;
 

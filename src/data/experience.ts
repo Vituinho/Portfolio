@@ -8,29 +8,26 @@ export const experienceData: Experience[] = [
       pt: 'Engenheiro de Software'
     },
     location: { en: 'Brazil', pt: 'Brasil' },
+    startDate: '2026-08',
     description: {
-      en: "I design and build the backend systems, APIs, cloud infrastructure and automations behind Givova Transportes' operations, from payments and barcode collection to customer-facing websites, and I support the company's IT environment.",
-      pt: 'Projeto e desenvolvo os sistemas backend, APIs, infraestrutura em nuvem e automações da operação da Givova Transportes, de pagamentos e coleta de códigos de barras a sites para clientes, e dou suporte ao ambiente de TI da empresa.'
+      en: "I develop and evolve Givova Transportes' enterprise systems, from data modeling and business logic to APIs, integrations, infrastructure and security.",
+      pt: 'Desenvolvo e evoluo os sistemas corporativos da Givova Transportes, da modelagem de dados e regras de negócio a APIs, integrações, infraestrutura e segurança.'
     },
-    technologies: ['TypeScript', 'Node.js', 'Python', 'FastAPI', 'Laravel', 'PostgreSQL', 'AWS', 'GitHub Actions', 'Next.js', 'C#', 'Windows CE'],
+    technologies: ['TypeScript', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'Laravel', 'PostgreSQL', 'Prisma', 'AWS', 'Docker', 'GitHub Actions', 'Railway'],
     achievements: {
       en: [
-        'Built Givova Pagamentos, a payment-management system with authentication, authorization and operational workflows from payment request to receipt.',
-        'Built Givova Coleta, an offline-first barcode collection platform: a C# client for Windows CE handhelds, a FastAPI sync API with idempotent retries, PostgreSQL and a Next.js admin panel.',
-        'Designed automated, monitored database backups on AWS, run by GitHub Actions without long-lived credentials.',
-        'Developed the Givova Transportes corporate website and the GVV Paraná e-commerce, including checkout with signed Mercado Pago webhooks.',
-        'Built an internal IT ticketing platform (FastAPI, SQLAlchemy, Next.js), automations and monitoring tools.',
-        'Configure cloud and hosting services on AWS, Railway and cPanel, including transactional email and deployments.',
-        'Support employees, workstations, devices and business systems such as DBFrete.'
+        'Develop and enhance enterprise systems, including data modeling, business logic, REST APIs, webhooks and third-party integrations.',
+        'Consolidate logistics and administrative systems into Givova One, a modular platform with centralized authentication, RBAC, business-unit access control, auditing and transactional consistency.',
+        'Build Givova Sign, an electronic signature platform with individual signing links, private document storage and signed PDF generation.',
+        'Implement infrastructure and security with AWS, Docker, Railway and GitHub Actions; manage automated tests, database migrations and backup recovery.',
+        'Automate processes with XML documents and Google Sheets, and use generative AI for analysis, development, debugging and code review.'
       ],
       pt: [
-        'Desenvolvi o Givova Pagamentos, sistema de gestão de pagamentos com autenticação, autorização e fluxos operacionais da solicitação ao comprovante.',
-        'Desenvolvi o Givova Coleta, plataforma de coleta de códigos de barras com operação offline: cliente C# para coletores Windows CE, API de sincronização em FastAPI com novas tentativas idempotentes, PostgreSQL e painel administrativo em Next.js.',
-        'Projetei backups automatizados e monitorados de banco de dados na AWS, executados pelo GitHub Actions sem credenciais de longa duração.',
-        'Desenvolvi o site corporativo da Givova Transportes e o e-commerce GVV Paraná, incluindo checkout com webhooks assinados do Mercado Pago.',
-        'Desenvolvi uma plataforma interna de chamados de TI (FastAPI, SQLAlchemy, Next.js), automações e ferramentas de monitoramento.',
-        'Configuro serviços de nuvem e hospedagem na AWS, no Railway e no cPanel, incluindo e-mails transacionais e deploys.',
-        'Dou suporte a colaboradores, estações de trabalho, dispositivos e sistemas de negócio como o DBFrete.'
+        'Desenvolvimento e evolução de sistemas corporativos, com modelagem de dados, regras de negócio, APIs REST, webhooks e integrações com serviços externos.',
+        'Consolidação de sistemas logísticos e administrativos no Givova One, plataforma modular com autenticação centralizada, RBAC, controle por unidade, auditoria e consistência transacional.',
+        'Desenvolvimento do Givova Sign, plataforma de assinatura eletrônica com links individuais, armazenamento privado de documentos e geração do PDF assinado.',
+        'Implementação de infraestrutura e segurança com AWS, Docker, Railway e GitHub Actions; testes automatizados, migrações e recuperação de backups.',
+        'Automação de processos com documentos XML e Google Sheets, e uso de IA generativa para análise, desenvolvimento, depuração e revisão de código.'
       ]
     }
   },
@@ -73,19 +70,19 @@ export const experienceData: Experience[] = [
   {
     company: "GazinBank",
     position: {
-      en: "Young Apprentice",
-      pt: "Jovem Aprendiz"
+      en: "Administrative Apprentice",
+      pt: "Jovem Aprendiz Administrativo"
     },
     location: {
       en: "Douradina, Paraná, Brazil",
       pt: "Douradina, Paraná, Brasil"
     },
     employmentType: "internship",
-    startDate: "2025-02",
-    endDate: "2026-02",
+    startDate: "2024-03",
+    endDate: "2026-01",
     description: {
-      en: "Worked as a Young Apprentice, continuously improving my technical and professional skills with a strong focus on software development and technology.",
-      pt: "Atuei como Jovem Aprendiz, desenvolvendo minhas habilidades profissionais e técnicas com foco em desenvolvimento de software e tecnologia."
+      en: "Supported financial operations, accounts payable, document verification and internal business controls.",
+      pt: "Apoio a rotinas financeiras, contas a pagar, conferência documental e controles empresariais."
     },
     technologies: [
       "Gazin Systems"

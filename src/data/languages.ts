@@ -7,8 +7,8 @@ export const languagesData: LanguageItem[] = [
       pt: "Inglês"
     },
     level: {
-      en: "Full Professional / Fluent",
-      pt: "Fluente / Profissional Completo"
+      en: "Advanced (C1), EF SET 65/100",
+      pt: "Avançado (C1), EF SET 65/100"
     },
     cefr: "C1",
     progress: 65,
