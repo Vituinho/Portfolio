@@ -48,7 +48,6 @@ export const projectsData: Project[] = [
     coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Mercado Pago', 'AWS S3'],
     categoryLabel: { en: 'E-commerce', pt: 'E-commerce' },
     category: 'E-commerce', kind: 'professional', source: 'private', featured: true, status: 'live',
-    demoUrl: 'https://givovashopping.com.br',
     myRole: { en: 'Full-stack development, payments and infrastructure', pt: 'Desenvolvimento full stack, pagamentos e infraestrutura' },
     highlights: {
       en: ['Checkout with Mercado Pago and signature-verified payment webhooks.', 'Catalog with filters synced to the URL, product variants and stock control.', 'Admin sessions with hashed passwords, encrypted HTTP-only cookies and rate limiting.', 'Automated PostgreSQL backups to Amazon S3 through IAM OIDC, with no stored AWS keys.'],
@@ -77,7 +76,6 @@ export const projectsData: Project[] = [
     coreTechnologies: ['Next.js', 'Laravel', 'PostgreSQL', 'Railway'],
     categoryLabel: { en: 'Payment Management System', pt: 'Sistema de Gestão de Pagamentos' },
     category: 'Business Systems', kind: 'professional', source: 'private', featured: true, status: 'live',
-    demoUrl: 'https://pagamentos.givovatransportes.com.br',
     myRole: { en: 'Full-stack development, backend integrations and deployment', pt: 'Desenvolvimento full stack, integrações de backend e deploy' },
     highlights: {
       en: ['Authentication with corporate accounts and administrator-managed access.', 'Authorization rules around each step of the payment workflow.', 'A complete, traceable history for every payment, from request to receipt.', 'Laravel backend and PostgreSQL integrated with the Next.js frontend.'],
@@ -109,7 +107,6 @@ export const projectsData: Project[] = [
     coreTechnologies: ['FastAPI', 'PostgreSQL', 'C#', 'Windows CE', 'Next.js'],
     categoryLabel: { en: 'Collection Management System', pt: 'Sistema de Gestão de Coletas' },
     category: 'Systems Integration', kind: 'professional', source: 'private', featured: true, status: 'live',
-    demoUrl: 'https://coleta.givovatransportes.com.br',
     myRole: { en: 'Client, backend and admin panel development', pt: 'Desenvolvimento do cliente, backend e painel administrativo' },
     highlights: {
       en: ['Offline-first operation with a durable local scan queue/journal.', 'Synchronization and idempotency to handle retries without duplicate processing.', 'Integration with legacy handhelds over unreliable connections.'],
@@ -137,9 +134,7 @@ export const projectsData: Project[] = [
     technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic', 'PostgreSQL', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     coreTechnologies: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Next.js'],
     categoryLabel: { en: 'IT Support System', pt: 'Sistema de Suporte de TI' },
-    category: 'Business Systems', kind: 'professional', source: 'public', featured: true, status: 'live',
-    demoUrl: 'https://suporte.givovatransportes.com.br',
-    githubUrl: 'https://github.com/Vituinho/SistemaChamadosTI',
+    category: 'Business Systems', kind: 'professional', source: 'private', featured: true, status: 'live',
     myRole: { en: 'Software development', pt: 'Desenvolvimento de software' },
     highlights: {
       en: ['Ticket creation, tracking and a dedicated technician area.', 'Authentication, notifications and automatic status updates.', 'Database migrations with Alembic and validated API contracts with Pydantic.'],
