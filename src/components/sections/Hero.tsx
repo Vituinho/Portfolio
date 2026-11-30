@@ -4,7 +4,6 @@ import type { CSSProperties } from 'react';
 import { useI18n } from '@/i18n/context';
 import { profileData } from '@/data/profile';
 import { languagesData } from '@/data/languages';
-import { projectsData } from '@/data/projects';
 import { engineeringLayers, type StackDomain } from '@/data/engineeringLayers';
 import TechLogo from '../ui/TechLogo';
 import { ArrowRight, Download, Globe, Award } from 'lucide-react';
@@ -16,7 +15,6 @@ const lineVar = (domain: StackDomain) => `var(--line-${domain})`;
 
 function LayersCard({ locale }: { locale: 'en' | 'pt' }) {
   const pt = locale === 'pt';
-  const liveSystems = projectsData.filter(project => project.kind === 'professional' && project.status === 'live').length;
   return (
     <figure aria-labelledby="layers-title" aria-describedby="layers-summary" className="rise-in relative min-w-0 rounded-2xl border border-border-custom bg-bg-card/85 p-5 sm:p-7 backdrop-blur-sm [animation-delay:120ms] shadow-[inset_0_1px_0_0_color-mix(in_srgb,var(--text-primary)_7%,transparent),0_40px_80px_-48px_rgb(0_0_0/0.65)]">
       <figcaption className="mb-6">
@@ -48,7 +46,7 @@ function LayersCard({ locale }: { locale: 'en' | 'pt' }) {
       </div>
       <a href="#projects" className="mt-6 flex min-h-11 items-center gap-2 border-t border-border-custom pt-4 text-sm text-text-secondary transition-colors hover:text-text-primary">
         <span aria-hidden="true" className="line-dot" style={{ '--dot': 'var(--line-data)' } as CSSProperties} />
-        {pt ? `${liveSystems} sistemas em produção na Givova Transportes` : `${liveSystems} systems live at Givova Transportes`}
+        {pt ? 'Software corporativo e automação de processos' : 'Enterprise software and business automation'}
         <ArrowRight aria-hidden="true" className="ml-auto size-4" />
       </a>
     </figure>
