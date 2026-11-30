@@ -39,9 +39,9 @@ export const en = {
   },
   projects: {
     title: "Projects",
-    subtitle: "Production systems I built for Givova Transportes, followed by personal projects where I explore realtime backends and learning engines.",
+    subtitle: "Enterprise software I build at Givova Transportes, followed by personal projects where I explore realtime backends and learning engines.",
     groupProfessional: "Built for Givova Transportes",
-    groupProfessionalLead: "Live systems used by the company, its customers and its teams.",
+    groupProfessionalLead: "Enterprise platforms and business systems for the company, its customers and its teams. Internal systems are private, so only the public website is linked.",
     groupPersonal: "Personal and experimental",
     groupPersonalLead: "Where I explore realtime systems, learning engines and new stacks.",
     professional: "Professional project",
@@ -66,6 +66,8 @@ export const en = {
     badgeFeatured: "Featured",
     statusCompleted: "Completed",
     statusInProgress: "In development",
+    statusStaging: "In staging",
+    privateProject: "Private enterprise project",
     details: {
       duration: "Duration",
       teamSize: "Team size",

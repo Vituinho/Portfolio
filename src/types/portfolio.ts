@@ -68,7 +68,7 @@ export interface Project {
   githubUrl?: string;
   demoUrl?: string;
   featured: boolean;
-  status?: 'completed' | 'in-progress' | 'live';
+  status?: 'completed' | 'in-progress' | 'staging' | 'live';
   year?: number;
   duration?: {
     en: string;

@@ -2,6 +2,64 @@ import { Project } from '../types/portfolio';
 
 export const projectsData: Project[] = [
   {
+    id: 'givova-one', slug: 'givova-one',
+    title: { en: 'Givova One', pt: 'Givova One' },
+    description: {
+      en: "A modular enterprise platform that brings Givova Transportes' logistics, financial and support operations into one system with shared authentication, permissions and records.",
+      pt: 'Plataforma corporativa modular que reúne as operações logísticas, financeiras e de suporte da Givova Transportes em um único sistema, com autenticação, permissões e cadastros compartilhados.'
+    },
+    longDescription: {
+      en: "Givova One consolidates the company's operational systems, some of them previously separate or inherited, into a single modular monolith built with Next.js 16, TypeScript, Prisma 7 and PostgreSQL. Its modules cover operational management and shipment monitoring (Harpia V2), logistics planning with geolocation, route calculation and freight estimates (Route Planner), financial requests and approval workflows (Payments), and ticket management with operational indicators (IT Support), all on top of a centralized registry of drivers, vehicles and organizational records. The platform is private and currently under development and staging validation.",
+      pt: 'O Givova One consolida os sistemas operacionais da empresa, alguns antes separados ou herdados, em um único monólito modular construído com Next.js 16, TypeScript, Prisma 7 e PostgreSQL. Seus módulos cobrem gestão operacional e monitoramento de cargas (Harpia V2), planejamento logístico com geolocalização, cálculo de rotas e estimativa de frete (Roteirizador), solicitações financeiras e fluxos de aprovação (Pagamentos) e gestão de chamados com indicadores operacionais (Suporte TI), tudo sobre um cadastro centralizado de motoristas, veículos e registros organizacionais. A plataforma é privada e está em desenvolvimento e validação em homologação.'
+    },
+    coverLabel: { en: 'Operations → Logistics → Finance → Support', pt: 'Operação → Logística → Financeiro → Suporte' },
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Better Auth', 'Docker', 'GitHub Actions', 'Railway'],
+    coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
+    categoryLabel: { en: 'Enterprise Management Platform', pt: 'Plataforma de Gestão Empresarial' },
+    category: 'Enterprise Platform', kind: 'professional', source: 'private', featured: true, status: 'staging',
+    myRole: {
+      en: 'Platform engineering: architecture, authentication and permissions, data modeling, consolidation of existing systems, testing and CI/CD',
+      pt: 'Engenharia da plataforma: arquitetura, autenticação e permissões, modelagem de dados, consolidação dos sistemas existentes, testes e CI/CD'
+    },
+    highlights: {
+      en: ['Modular architecture with centralized authentication and authorization (Better Auth).', 'Role-based permissions, access control by business unit and audit trails.', 'A canonical registry of drivers, vehicles and organizational records shared by every module.', 'Route planning with Nearest Neighbor and 2-opt heuristics and OpenRouteService.', 'Database migrations, unit, integration and browser (E2E) tests, CI/CD and a staging environment.'],
+      pt: ['Arquitetura modular com autenticação e autorização centralizadas (Better Auth).', 'Permissões por perfil, controle de acesso por unidade e trilhas de auditoria.', 'Cadastro canônico de motoristas, veículos e registros organizacionais compartilhado por todos os módulos.', 'Roteirização com as heurísticas Nearest Neighbor e 2-opt e OpenRouteService.', 'Migrações de banco, testes unitários, de integração e de navegador (E2E), CI/CD e ambiente de homologação.']
+    },
+    challenges: {
+      en: 'Replace separate, partly inherited operational systems with one secure platform that shares users, permissions and records.',
+      pt: 'Substituir sistemas operacionais separados, em parte herdados, por uma única plataforma segura que compartilha usuários, permissões e cadastros.'
+    }
+  },
+  {
+    id: 'givova-sign', slug: 'givova-sign',
+    title: { en: 'Givova Sign', pt: 'Givova Sign' },
+    description: {
+      en: 'A private electronic signature and document management platform that digitizes corporate signing, from individual invitations to the final signed PDF.',
+      pt: 'Plataforma privada de assinatura eletrônica e gestão de documentos que digitaliza as assinaturas corporativas, do convite individual ao PDF final assinado.'
+    },
+    longDescription: {
+      en: 'Givova Sign replaces paper-based signing workflows. Administrators manage documents and send each signer a secure, individual invitation with a unique link. Signers draw a handwritten electronic signature on screen, also on mobile devices, and the platform generates the final signed PDF with an audit trail. Documents are kept in private storage on AWS S3, emails are sent through AWS SES, data lives in PostgreSQL, and backups with a validated recovery procedure protect against data loss. The backend runs on Railway with automated tests and CI/CD.',
+      pt: 'O Givova Sign substitui os fluxos de assinatura em papel. Administradores gerenciam documentos e enviam a cada signatário um convite individual e seguro, com link único. Os signatários desenham a assinatura eletrônica na tela, inclusive em dispositivos móveis, e a plataforma gera o PDF final assinado com trilha de auditoria. Os documentos ficam em armazenamento privado no AWS S3, os e-mails são enviados pelo AWS SES, os dados ficam no PostgreSQL e backups com recuperação validada protegem contra perda de dados. O backend roda no Railway, com testes automatizados e CI/CD.'
+    },
+    coverLabel: { en: 'Upload → Invite → Sign → PDF', pt: 'Envio → Convite → Assinatura → PDF' },
+    technologies: ['PostgreSQL', 'AWS S3', 'Amazon SES', 'Railway', 'CI/CD'],
+    coreTechnologies: ['PostgreSQL', 'AWS S3', 'Amazon SES', 'Railway'],
+    categoryLabel: { en: 'Electronic Signature Platform', pt: 'Plataforma de Assinatura Eletrônica' },
+    category: 'Enterprise Platform', kind: 'professional', source: 'private', featured: true,
+    myRole: {
+      en: 'Full-stack development, signing workflow, document storage and infrastructure',
+      pt: 'Desenvolvimento full stack, fluxo de assinatura, armazenamento de documentos e infraestrutura'
+    },
+    highlights: {
+      en: ['Secure, individual signing invitations with unique signer links.', 'Handwritten electronic signatures drawn on screen, with mobile PDF rendering.', 'Signed PDF generation with an audit trail.', 'Private document storage on AWS S3 and email delivery through AWS SES.', 'Backups with a validated recovery procedure, automated tests and CI/CD.'],
+      pt: ['Convites de assinatura individuais e seguros, com link único por signatário.', 'Assinatura eletrônica desenhada na tela, com renderização de PDF em dispositivos móveis.', 'Geração do PDF assinado com trilha de auditoria.', 'Armazenamento privado de documentos no AWS S3 e envio de e-mails pelo AWS SES.', 'Backups com recuperação validada, testes automatizados e CI/CD.']
+    },
+    challenges: {
+      en: 'Move corporate document signing off paper while keeping documents private and every signature traceable.',
+      pt: 'Tirar as assinaturas de documentos corporativos do papel, mantendo os documentos privados e cada assinatura rastreável.'
+    }
+  },
+  {
     id: 'givova-website', slug: 'givova-website',
     image: '/images/projects/givova-transportes.webp',
     imageAlt: { en: 'Givova Transportes homepage with logistics services, quotation and tracking options', pt: 'Página inicial da Givova Transportes com serviços de logística, cotação e rastreamento' },
@@ -68,8 +126,8 @@ export const projectsData: Project[] = [
       pt: 'Sistema de negócio da Givova Transportes que acompanha cada pagamento da solicitação ao comprovante, com autenticação, permissões e fluxos operacionais.'
     },
     longDescription: {
-      en: 'Givova Pagamentos replaces scattered payment requests with one controlled workflow. Employees sign in with corporate accounts, administrators manage who can access what, and each payment moves through defined operational steps from request to proof of payment with a complete history. A Next.js frontend works with a Laravel backend and PostgreSQL, deployed across Railway and cPanel. As an internal business system, its source code, endpoints and data are private.',
-      pt: 'O Givova Pagamentos substitui solicitações de pagamento dispersas por um único fluxo controlado. Os colaboradores entram com contas corporativas, administradores definem quem acessa o quê, e cada pagamento percorre etapas operacionais definidas, da solicitação ao comprovante, com histórico completo. Um frontend Next.js trabalha com um backend Laravel e PostgreSQL, implantados entre Railway e cPanel. Por ser um sistema interno, o código-fonte, os endpoints e os dados são privados.'
+      en: 'Givova Pagamentos replaces scattered payment requests with one controlled workflow. Employees sign in with corporate accounts, administrators manage who can access what, and each payment moves through defined operational steps from request to proof of payment with a complete history. A Next.js frontend works with a Laravel backend and PostgreSQL, deployed across Railway and cPanel. Its workflows are being consolidated into the Payments module of Givova One. As an internal business system, its source code, endpoints and data are private.',
+      pt: 'O Givova Pagamentos substitui solicitações de pagamento dispersas por um único fluxo controlado. Os colaboradores entram com contas corporativas, administradores definem quem acessa o quê, e cada pagamento percorre etapas operacionais definidas, da solicitação ao comprovante, com histórico completo. Um frontend Next.js trabalha com um backend Laravel e PostgreSQL, implantados entre Railway e cPanel. Seus fluxos estão sendo consolidados no módulo de Pagamentos do Givova One. Por ser um sistema interno, o código-fonte, os endpoints e os dados são privados.'
     },
     coverLabel: { en: 'Request → Payment → Receipt', pt: 'Solicitação → Pagamento → Comprovante' },
     technologies: ['Next.js', 'React', 'Laravel', 'PHP', 'PostgreSQL', 'Railway', 'cPanel'],
@@ -88,11 +146,6 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-coleta', slug: 'givova-coleta',
-    image: '/images/projects/givova-coleta.png',
-    imageAlt: {
-      en: 'Givova Coleta administration dashboard for inventory, shipments, scans and collector devices.',
-      pt: 'Painel administrativo do Givova Coleta para controle de estoque, cargas, leituras e coletores.'
-    },
     title: { en: 'Givova Coleta', pt: 'Givova Coleta' },
     description: {
       en: 'Offline-first barcode collection connecting legacy Windows CE handhelds to a FastAPI backend and a Next.js panel for stock, loads and shipments.',
@@ -127,8 +180,8 @@ export const projectsData: Project[] = [
       pt: 'Plataforma interna que reúne solicitações de TI, fluxo de trabalho dos técnicos e acompanhamento de chamados.'
     },
     longDescription: {
-      en: 'Built for Givova Transportes operations, the system organizes ticket creation and tracking through an authenticated platform with a dedicated IT technician area. A FastAPI backend with SQLAlchemy, Alembic migrations and Pydantic validation serves a Next.js frontend, and notifications and automatic status updates keep employees informed as requests move through the workflow.',
-      pt: 'Desenvolvido para a operação da Givova Transportes, o sistema organiza a abertura e o acompanhamento de chamados em uma plataforma autenticada com área dedicada aos técnicos de TI. Um backend FastAPI com SQLAlchemy, migrações Alembic e validação Pydantic atende um frontend Next.js, e notificações e atualizações automáticas de status mantêm os colaboradores informados durante o atendimento.'
+      en: 'Built for Givova Transportes operations, the system organizes ticket creation and tracking through an authenticated platform with a dedicated IT technician area. A FastAPI backend with SQLAlchemy, Alembic migrations and Pydantic validation serves a Next.js frontend, and notifications and automatic status updates keep employees informed as requests move through the workflow. Its features are being consolidated into the IT Support module of Givova One.',
+      pt: 'Desenvolvido para a operação da Givova Transportes, o sistema organiza a abertura e o acompanhamento de chamados em uma plataforma autenticada com área dedicada aos técnicos de TI. Um backend FastAPI com SQLAlchemy, migrações Alembic e validação Pydantic atende um frontend Next.js, e notificações e atualizações automáticas de status mantêm os colaboradores informados durante o atendimento. Seus recursos estão sendo consolidados no módulo de Suporte TI do Givova One.'
     },
     coverLabel: { en: 'Requests → Workflow → Resolution', pt: 'Solicitações → Atendimento → Resolução' },
     technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic', 'PostgreSQL', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS'],

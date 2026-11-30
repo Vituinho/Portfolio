@@ -23,6 +23,8 @@ const extraLines: Record<string, LineColor> = {
   '.NET Compact Framework 3.5': 'backend',
   'Windows CE': 'backend',
   'AWS S3': 'cloud',
+  'Amazon SES': 'cloud',
+  'CI/CD': 'cloud',
   'Alembic': 'data',
   'Supabase Storage': 'cloud',
   'Azure Speech': 'cloud',

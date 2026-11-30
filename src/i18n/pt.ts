@@ -41,9 +41,9 @@ export const pt: Translations = {
   },
   projects: {
     title: "Projetos",
-    subtitle: "Sistemas em produção que desenvolvi para a Givova Transportes, seguidos de projetos pessoais em que exploro backends em tempo real e motores de aprendizado.",
+    subtitle: "Software corporativo que desenvolvo na Givova Transportes, seguido de projetos pessoais em que exploro backends em tempo real e motores de aprendizado.",
     groupProfessional: "Desenvolvidos para a Givova Transportes",
-    groupProfessionalLead: "Sistemas em produção usados pela empresa, por seus clientes e por suas equipes.",
+    groupProfessionalLead: "Plataformas corporativas e sistemas de negócio para a empresa, seus clientes e suas equipes. Os sistemas internos são privados, por isso só o site público tem link.",
     groupPersonal: "Pessoais e experimentais",
     groupPersonalLead: "Onde exploro sistemas em tempo real, motores de aprendizado e novas stacks.",
     professional: "Projeto profissional",
@@ -68,6 +68,8 @@ export const pt: Translations = {
     badgeFeatured: "Destaque",
     statusCompleted: "Concluído",
     statusInProgress: "Em desenvolvimento",
+    statusStaging: "Em homologação",
+    privateProject: "Projeto corporativo privado",
     details: {
       duration: "Duração",
       teamSize: "Tamanho da equipe",

@@ -12,7 +12,7 @@ import Image from 'next/image';
 
 type Locale = 'en' | 'pt';
 
-const professionalOrder = ['givova-website', 'gvv-parana', 'givova-pagamentos', 'givova-coleta', 'givova-ticketing'];
+const professionalOrder = ['givova-one', 'givova-sign', 'givova-website', 'gvv-parana', 'givova-pagamentos', 'givova-ticketing', 'givova-coleta'];
 const personalOrder = ['keyforge', 'je-parle-francais', 'guessword', 'eventhub'];
 const byOrder = (order: string[]) => (a: Project, b: Project) => order.indexOf(a.id) - order.indexOf(b.id);
 
@@ -21,13 +21,13 @@ const repoPathOf = (url: string) => new URL(url).host + new URL(url).pathname;
 
 function ProjectMedia({ project, locale, sizes, className }: { project: Project; locale: Locale; sizes: string; className?: string }) {
   const { t } = useI18n();
-  const address = project.demoUrl ? hostOf(project.demoUrl) : project.githubUrl ? repoPathOf(project.githubUrl) : project.title[locale];
-  const status = project.status === 'live' ? t.projects.statusLive : project.status === 'in-progress' ? t.projects.statusInProgress : null;
+  const address = project.demoUrl ? hostOf(project.demoUrl) : project.githubUrl ? repoPathOf(project.githubUrl) : project.source === 'private' ? t.projects.privateProject : project.title[locale];
+  const status = project.status === 'live' ? t.projects.statusLive : project.status === 'in-progress' ? t.projects.statusInProgress : project.status === 'staging' ? t.projects.statusStaging : null;
 
   return (
     <div className={cn('flex flex-col bg-bg-secondary', className)}>
       <div className="flex h-9 items-center gap-2 border-b border-border-custom px-3 text-xs text-text-secondary">
-        {project.demoUrl ? <Lock aria-hidden="true" className="size-3 shrink-0" /> : project.githubUrl ? <Github aria-hidden="true" className="size-3 shrink-0" /> : <Globe aria-hidden="true" className="size-3 shrink-0" />}
+        {project.demoUrl || (!project.githubUrl && project.source === 'private') ? <Lock aria-hidden="true" className="size-3 shrink-0" /> : project.githubUrl ? <Github aria-hidden="true" className="size-3 shrink-0" /> : <Globe aria-hidden="true" className="size-3 shrink-0" />}
         <span className="min-w-0 truncate">{address}</span>
         {status && (
           <span className="ml-auto inline-flex shrink-0 items-center gap-1.5">
