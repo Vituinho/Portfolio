@@ -3,6 +3,8 @@ import { Project } from '../types/portfolio';
 export const projectsData: Project[] = [
   {
     id: 'givova-one', slug: 'givova-one',
+    image: '/images/projects/givova-one-mockup.webp', imageKind: 'mockup',
+    imageAlt: { en: 'Illustrative mockup of the Givova One route planner with synthetic stops, distance and freight estimate', pt: 'Mockup ilustrativo do roteirizador do Givova One com paradas, distância e estimativa de frete fictícias' },
     title: { en: 'Givova One', pt: 'Givova One' },
     description: {
       en: "A modular enterprise platform that brings Givova Transportes' logistics, financial and support operations into one system with shared authentication, permissions and records.",
@@ -32,6 +34,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-sign', slug: 'givova-sign',
+    image: '/images/projects/givova-sign-mockup.webp', imageKind: 'mockup',
+    imageAlt: { en: 'Illustrative mockup of Givova Sign with a synthetic document list, audit trail and on-screen signature pad', pt: 'Mockup ilustrativo do Givova Sign com lista de documentos fictícios, trilha de auditoria e assinatura na tela' },
     title: { en: 'Givova Sign', pt: 'Givova Sign' },
     description: {
       en: 'A private electronic signature and document management platform that digitizes corporate signing, from individual invitations to the final signed PDF.',
