@@ -38,6 +38,7 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
       </div>
       <div className="relative aspect-[2/1] overflow-hidden">
         {project.image ? (
+          <>
           <Image
             src={project.image}
             alt={project.imageAlt?.[locale] ?? `${project.title[locale]} — ${locale === 'pt' ? 'interface do projeto' : 'project interface'}`}
@@ -46,6 +47,12 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
             quality={85}
             className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
           />
+          {project.imageKind && (
+            <span className="absolute bottom-2.5 left-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+              {project.imageKind === 'mockup' ? t.projects.mockupLabel : t.projects.sanitizedLabel}
+            </span>
+          )}
+          </>
         ) : (
           <div className="project-cover absolute inset-0 flex flex-col justify-between p-5 sm:p-7" aria-hidden="true">
             <div>

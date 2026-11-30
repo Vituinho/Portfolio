@@ -68,6 +68,8 @@ export const en = {
     statusInProgress: "In development",
     statusStaging: "In staging",
     privateProject: "Private enterprise project",
+    mockupLabel: "Illustrative mockup, synthetic data",
+    sanitizedLabel: "Screenshot, sensitive data hidden",
     details: {
       duration: "Duration",
       teamSize: "Team size",

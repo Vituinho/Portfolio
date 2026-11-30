@@ -118,6 +118,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-pagamentos', slug: 'givova-pagamentos',
+    image: '/images/projects/givova-pagamentos.webp', imageKind: 'sanitized',
+    imageAlt: { en: 'Givova Pagamentos sign-in screen for corporate users', pt: 'Tela de acesso do Givova Pagamentos para usuários corporativos' },
     title: { en: 'Givova Pagamentos', pt: 'Givova Pagamentos' },
     description: {
       en: 'A business system for Givova Transportes that tracks every payment from request to receipt, with authentication, permissions and operational workflows.',
@@ -144,6 +146,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-coleta', slug: 'givova-coleta',
+    image: '/images/projects/givova-coleta.webp', imageKind: 'sanitized',
+    imageAlt: { en: 'Givova Coleta dashboard for stock, loads, scans and collector devices, with operational data blurred', pt: 'Painel do Givova Coleta com estoque, cargas, leituras e coletores, com dados operacionais desfocados' },
     title: { en: 'Givova Coleta', pt: 'Givova Coleta' },
     description: {
       en: 'Offline-first barcode collection connecting legacy Windows CE handhelds to a FastAPI backend and a Next.js panel for stock, loads and shipments.',
@@ -170,6 +174,8 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-ticketing', slug: 'givova-ticketing',
+    image: '/images/projects/givova-suporte.webp',
+    imageAlt: { en: 'Givova IT support home page with ticket creation and tracking options', pt: 'Página inicial do suporte de TI da Givova com abertura e acompanhamento de chamados' },
     title: { en: 'Givova Suporte', pt: 'Givova Suporte' },
     description: {
       en: 'An internal support platform that brings IT requests, technician workflows and status tracking into one place.',

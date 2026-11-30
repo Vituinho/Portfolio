@@ -70,6 +70,8 @@ export const pt: Translations = {
     statusInProgress: "Em desenvolvimento",
     statusStaging: "Em homologação",
     privateProject: "Projeto corporativo privado",
+    mockupLabel: "Mockup ilustrativo, dados fictícios",
+    sanitizedLabel: "Captura com dados sensíveis ocultos",
     details: {
       duration: "Duração",
       teamSize: "Tamanho da equipe",
