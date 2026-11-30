@@ -118,8 +118,6 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-pagamentos', slug: 'givova-pagamentos',
-    image: '/images/projects/givova-pagamentos.webp',
-    imageAlt: { en: 'Givova Pagamentos sign-in screen for corporate users', pt: 'Tela de acesso do Givova Pagamentos para usuários corporativos' },
     title: { en: 'Givova Pagamentos', pt: 'Givova Pagamentos' },
     description: {
       en: 'A business system for Givova Transportes that tracks every payment from request to receipt, with authentication, permissions and operational workflows.',
@@ -172,8 +170,6 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-ticketing', slug: 'givova-ticketing',
-    image: '/images/projects/sistema-chamados-ti.webp',
-    imageAlt: { en: 'Givova IT support homepage with ticket creation and tracking options', pt: 'Página inicial do suporte de TI da Givova com abertura e acompanhamento de chamados' },
     title: { en: 'Givova Suporte', pt: 'Givova Suporte' },
     description: {
       en: 'An internal support platform that brings IT requests, technician workflows and status tracking into one place.',
