@@ -17,13 +17,17 @@ function formatMonth(value: string, locale: 'en' | 'pt') {
     .format(new Date(Date.UTC(year, month - 1, 1)));
 }
 
+// Non-technical skills shown in Portuguese; tool and product names stay as they are.
+const skillLabelsPt: Record<string, string> = { Photography: 'Fotografia', 'Video Editing': 'Edição de vídeo', 'Gazin Systems': 'Sistemas Gazin' };
+
 export default function Experience() {
   const { locale, t } = useI18n();
   const pt = locale === 'pt';
   const exchange = educationData[0];
   const english = languagesData.find(language => language.cefr === 'C1');
-  // Current role first, then the most recently finished.
-  const roles = [...experienceData].sort((a, b) => (b.endDate ?? '9999').localeCompare(a.endDate ?? '9999'));
+  // Current role first, then the most recently finished; ties go to the most recently started.
+  const roles = [...experienceData].sort((a, b) =>
+    (b.endDate ?? '9999').localeCompare(a.endDate ?? '9999') || (b.startDate ?? '').localeCompare(a.startDate ?? ''));
 
   return (
     <section id="experience" className="section-shell">
@@ -73,7 +77,7 @@ export default function Experience() {
                     ))}
                   </ul>
                   <ul aria-label={pt ? 'Tecnologias' : 'Technologies'} className="mt-5 flex flex-wrap gap-1.5">
-                    {exp.technologies.map(tech => <TechTag key={tech} name={tech} />)}
+                    {exp.technologies.map(tech => <TechTag key={tech} name={tech} label={pt ? skillLabelsPt[tech] : undefined} />)}
                   </ul>
                 </div>
               </Reveal>
@@ -101,7 +105,7 @@ export default function Experience() {
               <dt className="text-text-secondary">{pt ? 'Intercâmbio' : 'Exchange'}</dt>
               <dd className="mt-1 leading-relaxed">
                 {pt
-                  ? `${exchange.durationMonths} meses em Penticton, British Columbia, Canadá (${exchange.startDate})`
+                  ? `${exchange.durationMonths} meses em Penticton, Colúmbia Britânica, Canadá (${exchange.startDate})`
                   : `${exchange.durationMonths} months in Penticton, British Columbia, Canada (${exchange.startDate})`}
               </dd>
               <dd className="mt-1 text-text-secondary">{exchange.institution}</dd>

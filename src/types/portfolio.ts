@@ -111,7 +111,7 @@ export interface Experience {
     en: string;
     pt: string;
   };
-  employmentType?: 'full-time' | 'part-time' | 'contract' | 'internship' | 'freelance';
+  employmentType?: 'full-time' | 'part-time' | 'contract' | 'internship' | 'apprenticeship' | 'freelance';
   startDate?: string;
   endDate?: string; // empty or "Present" / "Atual"
   description: {

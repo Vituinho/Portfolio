@@ -77,7 +77,7 @@ export const experienceData: Experience[] = [
       en: "Douradina, Paraná, Brazil",
       pt: "Douradina, Paraná, Brasil"
     },
-    employmentType: "internship",
+    employmentType: "apprenticeship",
     startDate: "2025-02",
     endDate: "2026-01",
     description: {

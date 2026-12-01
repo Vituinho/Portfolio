@@ -93,6 +93,7 @@ export const pt: Translations = {
       "part-time": "Meio período",
       "contract": "Contrato",
       "internship": "Estágio",
+      "apprenticeship": "Aprendiz",
       "freelance": "Freelance"
     }
   },

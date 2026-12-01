@@ -91,6 +91,7 @@ export const en = {
       "part-time": "Part-time",
       "contract": "Contract",
       "internship": "Internship",
+      "apprenticeship": "Apprenticeship",
       "freelance": "Freelance"
     }
   },

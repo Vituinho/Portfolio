@@ -20,7 +20,7 @@ export const languagesData: LanguageItem[] = [
       pt: "Português"
     },
     level: {
-      en: "Native Speaker",
+      en: "Native",
       pt: "Nativo / Materno"
     },
     cefr: "C2",

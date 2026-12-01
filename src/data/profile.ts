@@ -22,7 +22,7 @@ export const profileData: ProfileInfo = {
   },
   passions: {
     en: 'From January to June 2026, I lived and studied in Canada through the Ganhando o Mundo program, at Princess Margaret Secondary School in Penticton, British Columbia. I communicate in English at an advanced level (C1, EF SET 65/100), and the exchange strengthened my independence, adaptability and cross-cultural communication.',
-    pt: 'De janeiro a junho de 2026, morei e estudei no Canadá pelo programa Ganhando o Mundo, na Princess Margaret Secondary School, em Penticton, British Columbia. Tenho inglês avançado (C1, EF SET 65/100), e o intercâmbio fortaleceu minha autonomia, adaptação e comunicação intercultural.'
+    pt: 'De janeiro a junho de 2026, morei e estudei no Canadá pelo programa Ganhando o Mundo, na Princess Margaret Secondary School, em Penticton, Colúmbia Britânica. Tenho inglês avançado (C1, EF SET 65/100), e o intercâmbio fortaleceu minha autonomia, adaptação e comunicação intercultural.'
   },
   avatarUrl: '/images/avatar.jpeg',
   cvUrl: { en: '/resume/victor-emanuel-moraes-resume.pdf', pt: '/resume/victor-emanuel-moraes-curriculo.pdf' }

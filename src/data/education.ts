@@ -26,7 +26,7 @@ export const educationData: Education[] = [
     endDate: "2026",
     description: {
       en: "I lived and studied in Penticton, British Columbia, for six months through Ganhando o Mundo. Attending a Canadian high school in an English-speaking environment introduced me to a different education system and strengthened my communication, independence and adaptability.",
-      pt: "Morei e estudei em Penticton, British Columbia, durante seis meses pelo programa Ganhando o Mundo. A rotina em uma escola canadense, em um ambiente de língua inglesa, me apresentou a um sistema educacional diferente e fortaleceu minha comunicação, independência e adaptabilidade."
+      pt: "Morei e estudei em Penticton, Colúmbia Britânica, durante seis meses pelo programa Ganhando o Mundo. A rotina em uma escola canadense, em um ambiente de língua inglesa, me apresentou a um sistema educacional diferente e fortaleceu minha comunicação, independência e adaptabilidade."
     },
     // Real photographs from the exchange (source/canada-exchange-presentation.pdf). The first is the featured one.
     gallery: [
