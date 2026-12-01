@@ -3,8 +3,15 @@ import { Project } from '../types/portfolio';
 export const projectsData: Project[] = [
   {
     id: 'givova-one', slug: 'givova-one',
-    image: '/images/projects/givova-one-mockup.webp', imageKind: 'mockup',
-    imageAlt: { en: 'Illustrative mockup of the Givova One route planner with synthetic stops, distance and freight estimate', pt: 'Mockup ilustrativo do roteirizador do Givova One com paradas, distância e estimativa de frete fictícias' },
+    image: '/images/projects/givova-one/dashboard.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-one/dashboard.webp', width: 1920, height: 1080, title: { en: "Main dashboard", pt: "Painel principal" }, alt: { en: "Home screen listing the platform modules and administration summary, with demonstration data", pt: "Tela inicial com os módulos da plataforma e o resumo administrativo, com dados de demonstração" } },
+      { src: '/images/projects/givova-one/harpia.webp', width: 1920, height: 1080, title: { en: "Harpia V2", pt: "Harpia V2" }, alt: { en: "Shipment monitoring: routes, units, drivers, vehicles and monitoring status for fictitious loads", pt: "Monitoramento de cargas: rotas, unidades, motoristas, veículos e situação de monitoramento de cargas fictícias" } },
+      { src: '/images/projects/givova-one/roteirizador.webp', width: 1920, height: 1080, title: { en: "Route Planner", pt: "Roteirizador" }, alt: { en: "Route with driver, vehicle capacity, ordered stops, simulated distance and a map", pt: "Rota com motorista, capacidade do veículo, paradas ordenadas, distância simulada e mapa" } },
+      { src: '/images/projects/givova-one/pagamentos.webp', width: 1920, height: 1080, title: { en: "Payments", pt: "Pagamentos" }, alt: { en: "Payment requests by stage, filters and a request list with fictitious drivers and routes", pt: "Solicitações de pagamento por etapa, filtros e lista de solicitações com motoristas e rotas fictícios" } },
+      { src: '/images/projects/givova-one/suporte-ti.webp', width: 1920, height: 1080, title: { en: "IT Support", pt: "Suporte TI" }, alt: { en: "Ticket queue with indicators, filters and demonstration tickets", pt: "Fila de chamados com indicadores, filtros e chamados de demonstração" } }
+    ],
+    imageAlt: { en: 'Givova One main dashboard with demonstration data', pt: 'Painel principal do Givova One com dados de demonstração' },
     title: { en: 'Givova One', pt: 'Givova One' },
     description: {
       en: "A modular enterprise platform that brings Givova Transportes' logistics, financial and support operations into one system with shared authentication, permissions and records.",
