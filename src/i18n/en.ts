@@ -70,6 +70,8 @@ export const en = {
     privateProject: "Private enterprise project",
     mockupLabel: "Illustrative mockup, synthetic data",
     sanitizedLabel: "Screenshot, sensitive data hidden",
+    demoLabel: "Real interface, demonstration data",
+    screensLabel: "screenshots",
     details: {
       duration: "Duration",
       teamSize: "Team size",

@@ -57,7 +57,9 @@ export interface Project {
   image?: string;
   imageAlt?: { en: string; pt: string };
   /** 'mockup': illustrative interface with synthetic data; 'sanitized': real screenshot with sensitive data hidden. */
-  imageKind?: 'mockup' | 'sanitized';
+  imageKind?: 'mockup' | 'sanitized' | 'demo';
+  /** Real screenshots shown as a carousel; the first one is the cover. */
+  screens?: ProjectScreen[];
   galleryImages?: string[];
   technologies: string[];
   coreTechnologies?: string[];
@@ -130,6 +132,10 @@ export interface GalleryPhoto {
   alt: { en: string; pt: string };
   /** CSS object-position used when the photo is cropped into a fixed frame. */
   focus?: string;
+}
+
+export interface ProjectScreen extends GalleryPhoto {
+  title: { en: string; pt: string };
 }
 
 export interface Education {

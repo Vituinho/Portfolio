@@ -7,6 +7,7 @@ import type { Project } from '@/types/portfolio';
 import { lineVar } from '@/lib/stack';
 import { cn } from '@/lib/utils';
 import TechTag from '../ui/TechTag';
+import ProjectCarousel from '../ui/ProjectCarousel';
 import { ArrowUpRight, Github, X, Lock, Globe } from 'lucide-react';
 import Image from 'next/image';
 
@@ -36,6 +37,15 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
           </span>
         )}
       </div>
+      {project.screens?.length ? (
+        <ProjectCarousel
+          screens={project.screens}
+          locale={locale}
+          label={`${project.title[locale]}: ${t.projects.screensLabel}`}
+          badge={t.projects.demoLabel}
+          sizes={sizes}
+        />
+      ) : (
       <div className="relative aspect-[2/1] overflow-hidden">
         {project.image ? (
           <>
@@ -49,7 +59,7 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
           />
           {project.imageKind && (
             <span className="absolute bottom-2.5 left-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-              {project.imageKind === 'mockup' ? t.projects.mockupLabel : t.projects.sanitizedLabel}
+              {project.imageKind === 'mockup' ? t.projects.mockupLabel : project.imageKind === 'demo' ? t.projects.demoLabel : t.projects.sanitizedLabel}
             </span>
           )}
           </>
@@ -75,6 +85,7 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

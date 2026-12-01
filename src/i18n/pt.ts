@@ -72,6 +72,8 @@ export const pt: Translations = {
     privateProject: "Projeto corporativo privado",
     mockupLabel: "Mockup ilustrativo, dados fictícios",
     sanitizedLabel: "Captura com dados sensíveis ocultos",
+    demoLabel: "Interface real, dados de demonstração",
+    screensLabel: "capturas de tela",
     details: {
       duration: "Duração",
       teamSize: "Tamanho da equipe",

@@ -34,8 +34,15 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-sign', slug: 'givova-sign',
-    image: '/images/projects/givova-sign-mockup.webp', imageKind: 'mockup',
-    imageAlt: { en: 'Illustrative mockup of Givova Sign with a synthetic document list, audit trail and on-screen signature pad', pt: 'Mockup ilustrativo do Givova Sign com lista de documentos fictícios, trilha de auditoria e assinatura na tela' },
+    image: '/images/projects/givova-sign/dashboard.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-sign/dashboard.webp', width: 1920, height: 1080, title: { en: "Dashboard", pt: "Painel" }, alt: { en: "Signing requests by status, documents awaiting signature and recent activity, with demonstration data", pt: "Solicitações de assinatura por status, documentos aguardando assinatura e atividade recente, com dados de demonstração" } },
+      { src: '/images/projects/givova-sign/documents.webp', width: 1920, height: 1080, title: { en: "Document management", pt: "Gestão de documentos" }, alt: { en: "Searchable document list with signers, signing progress and status filters", pt: "Lista pesquisável de documentos com signatários, progresso das assinaturas e filtros por status" } },
+      { src: '/images/projects/givova-sign/new-document.webp', width: 1920, height: 1080, title: { en: "New document and signers", pt: "Novo documento e signatários" }, alt: { en: "Document creation wizard: original file, default signers and individual signer invitations", pt: "Assistente de criação: arquivo original, signatários padrão e convites individuais" } },
+      { src: '/images/projects/givova-sign/signature.webp', width: 1920, height: 1080, title: { en: "Signing experience", pt: "Experiência de assinatura" }, alt: { en: "Signer view of the PDF with the handwritten signature and the electronic signature confirmation", pt: "Visão do signatário com o PDF, a assinatura desenhada e a confirmação da assinatura eletrônica" } },
+      { src: '/images/projects/givova-sign/audit-trail.webp', width: 1920, height: 1080, title: { en: "Audit trail", pt: "Trilha de auditoria" }, alt: { en: "Chronological events for every document: sends, link opens, views and signatures", pt: "Eventos em ordem cronológica de cada documento: envios, aberturas de link, visualizações e assinaturas" } }
+    ],
+    imageAlt: { en: 'Givova Sign dashboard with demonstration data', pt: 'Painel do Givova Sign com dados de demonstração' },
     title: { en: 'Givova Sign', pt: 'Givova Sign' },
     description: {
       en: 'A private electronic signature and document management platform that digitizes corporate signing, from individual invitations to the final signed PDF.',
