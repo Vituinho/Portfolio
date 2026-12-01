@@ -204,7 +204,8 @@ export interface BookItem {
     en: string;
     pt: string;
   };
-  pages: number;
+  /** Total page count; omit until the edition is confirmed. */
+  pages?: number;
   status: 'reading' | 'finished' | 'want-to-read';
   rating: number; // 0-5
   startedDate?: string;

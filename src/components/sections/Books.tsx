@@ -78,8 +78,7 @@ export default function Books() {
 
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-secondary mb-4">
                     <span>{t.books.genre}: <span className="font-semibold text-text-primary">{book.genre[locale]}</span></span>
-                    <span>&bull;</span>
-                    <span>{book.pages} {t.books.pages}</span>
+                    {book.pages ? (<><span>&bull;</span><span>{book.pages} {t.books.pages}</span></>) : null}
                   </div>
 
                   {/* Rating display */}
