@@ -56,14 +56,14 @@ export const projectsData: Project[] = [
       pt: 'Plataforma privada de assinatura eletrônica e gestão de documentos que digitaliza as assinaturas corporativas, do convite individual ao PDF final assinado.'
     },
     longDescription: {
-      en: 'Givova Sign is being built to replace paper-based signing workflows. Administrators manage documents and send each signer a secure, individual invitation with a unique link. Signers draw a handwritten electronic signature on screen, also on mobile devices, and the platform generates the final signed PDF with an audit trail. Documents are kept in private storage on AWS S3, emails are sent through AWS SES, data lives in PostgreSQL, and backups with a validated recovery procedure protect against data loss. The backend is deployed to Railway with automated tests and CI/CD, currently in development.',
-      pt: 'O Givova Sign está sendo desenvolvido para substituir os fluxos de assinatura em papel. Administradores gerenciam documentos e enviam a cada signatário um convite individual e seguro, com link único. Os signatários desenham a assinatura eletrônica na tela, inclusive em dispositivos móveis, e a plataforma gera o PDF final assinado com trilha de auditoria. Os documentos ficam em armazenamento privado no AWS S3, os e-mails são enviados pelo AWS SES, os dados ficam no PostgreSQL e backups com recuperação validada protegem contra perda de dados. O backend é publicado no Railway, com testes automatizados e CI/CD, e está em desenvolvimento.'
+      en: 'Givova Sign is designed to replace paper-based signing workflows. Administrators manage documents and send each signer a secure, individual invitation with a unique link. Signers draw a handwritten electronic signature on screen, also on mobile devices, and the platform generates the final signed PDF with an audit trail. Documents are kept in private storage on AWS S3, emails are sent through AWS SES, data lives in PostgreSQL, and backups with a validated recovery procedure protect against data loss. The backend runs in production on Railway, with automated tests and CI/CD.',
+      pt: 'O Givova Sign foi projetado para substituir os fluxos de assinatura em papel. Administradores gerenciam documentos e enviam a cada signatário um convite individual e seguro, com link único. Os signatários desenham a assinatura eletrônica na tela, inclusive em dispositivos móveis, e a plataforma gera o PDF final assinado com trilha de auditoria. Os documentos ficam em armazenamento privado no AWS S3, os e-mails são enviados pelo AWS SES, os dados ficam no PostgreSQL e backups com recuperação validada protegem contra perda de dados. O backend roda em produção no Railway, com testes automatizados e CI/CD.'
     },
     coverLabel: { en: 'Upload → Invite → Sign → PDF', pt: 'Envio → Convite → Assinatura → PDF' },
     technologies: ['PostgreSQL', 'AWS S3', 'Amazon SES', 'Railway', 'CI/CD'],
     coreTechnologies: ['PostgreSQL', 'AWS S3', 'Amazon SES', 'Railway'],
     categoryLabel: { en: 'Electronic Signature Platform', pt: 'Plataforma de Assinatura Eletrônica' },
-    category: 'Enterprise Platform', kind: 'professional', source: 'private', featured: true, status: 'in-progress',
+    category: 'Enterprise Platform', kind: 'professional', source: 'private', featured: true, status: 'live',
     myRole: {
       en: 'Full-stack development, signing workflow, document storage and infrastructure',
       pt: 'Desenvolvimento full stack, fluxo de assinatura, armazenamento de documentos e infraestrutura'
