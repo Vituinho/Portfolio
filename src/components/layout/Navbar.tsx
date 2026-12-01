@@ -107,7 +107,7 @@ export default function Navbar() {
         <a
           href="#hero"
           onClick={handleNavClick}
-          aria-label={`${profileData.name}, ${pt ? 'início' : 'home'}`}
+          aria-label={`VE, ${profileData.name}, ${pt ? 'início' : 'home'}`}
           className="font-display font-bold text-lg tracking-tight min-h-11 inline-flex items-center hover:opacity-85 transition-opacity"
         >
           VE<span className="text-text-secondary">.</span>
@@ -152,7 +152,7 @@ export default function Navbar() {
           <button
             onClick={() => setLanguage(locale === 'en' ? 'pt' : 'en')}
             className="min-h-11 px-3 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-secondary transition-colors cursor-pointer flex items-center gap-2 text-sm"
-            aria-label={pt ? 'Switch to English' : 'Mudar para português'}
+            aria-label={pt ? 'PT, switch to English' : 'EN, mudar para português'}
           >
             <Globe className="w-4 h-4" />
             <span className="font-semibold uppercase text-xs">{locale}</span>
