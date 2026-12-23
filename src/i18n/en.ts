@@ -39,9 +39,9 @@ export const en = {
   },
   projects: {
     title: "Projects",
-    subtitle: "Products I design and build on my own, followed by the business systems I worked on at Givova Transportes.",
+    subtitle: "Products I design and build on my own, followed by the business systems I work on at Givova Transportes.",
     groupProfessional: "Professional work at Givova Transportes",
-    groupProfessionalLead: "Systems I developed while working there. They belong to the company, so code and data are private and only the public website is linked.",
+    groupProfessionalLead: "Systems I develop or work on there. They belong to the company, so code and data are private and only the public website is linked.",
     groupPersonal: "My own products",
     groupPersonalLead: "Products and initiatives that are mine, from idea to infrastructure.",
     professional: "Professional project",

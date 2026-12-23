@@ -13,7 +13,7 @@ import Image from 'next/image';
 
 type Locale = 'en' | 'pt';
 
-const professionalOrder = ['givova-one', 'givova-sign', 'givova-website', 'givova-app', 'givova-pagamentos', 'givova-ticketing', 'givova-monitoring', 'gvv-parana', 'givova-coleta'];
+const professionalOrder = ['givova-one', 'givova-pagamentos', 'givova-ticketing', 'givova-coleta', 'givova-monitoring', 'givova-app', 'givova-sign', 'givova-website', 'gvv-parana'];
 const personalOrder = ['vmtech', 'guessword', 'keyforge', 'je-parle-francais', 'trippath', 'eventhub'];
 const byOrder = (order: string[]) => (a: Project, b: Project) => order.indexOf(a.id) - order.indexOf(b.id);
 

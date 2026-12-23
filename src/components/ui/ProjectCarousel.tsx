@@ -50,7 +50,8 @@ export default function ProjectCarousel({ screens, locale, label, badge, sizes }
     return () => observer.disconnect();
   }, []);
 
-  const autoplay = !paused && !reducedMotion;
+  const many = count > 1;
+  const autoplay = many && !paused && !reducedMotion;
   const running = autoplay && visible && !hovered && !focused && lightbox === null;
 
   useEffect(() => {
@@ -113,6 +114,7 @@ export default function ProjectCarousel({ screens, locale, label, badge, sizes }
         <span className="pointer-events-none absolute left-2.5 top-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm">{badge}</span>
         <span aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 inline-flex size-7 items-center justify-center rounded-md bg-black/60 text-white/90"><Maximize2 className="size-3.5" /></span>
 
+        {many && <>
         <button type="button" onClick={() => goTo(index - 1)} aria-label={pt ? 'Captura anterior' : 'Previous screenshot'}
           className="absolute left-2 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/80">
           <ChevronLeft aria-hidden="true" className="size-5" />
@@ -136,10 +138,11 @@ export default function ProjectCarousel({ screens, locale, label, badge, sizes }
             </button>
           ))}
         </div>
+        </>}
       </div>
 
       <div className="flex items-center gap-2 border-t border-border-custom px-2 py-1.5 text-xs text-text-secondary">
-        {!reducedMotion && (
+        {many && !reducedMotion && (
           <button
             type="button"
             onClick={() => setPaused(p => !p)}
@@ -152,7 +155,7 @@ export default function ProjectCarousel({ screens, locale, label, badge, sizes }
         <p aria-live={running ? 'off' : 'polite'} className="min-w-0 flex-1 truncate">
           <span className="font-medium text-text-primary">{current.title[locale]}</span>
         </p>
-        <span className="shrink-0 pr-1 tabular-nums">{index + 1} / {count}</span>
+        {many && <span className="shrink-0 pr-1 tabular-nums">{index + 1} / {count}</span>}
       </div>
 
       <PhotoLightbox

@@ -13,8 +13,9 @@ import { cn } from '@/lib/utils';
 function formatMonth(value: string, locale: 'en' | 'pt') {
   const [year, month] = value.split('-').map(Number);
   if (!month) return String(year);
-  return new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(Date.UTC(year, month - 1, 1)));
+  const date = new Date(Date.UTC(year, month - 1, 1));
+  if (locale === 'en') return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
+  return `${new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' }).format(date).replace('.', '')}/${year}`;
 }
 
 // Non-technical skills shown in Portuguese; tool and product names stay as they are.
@@ -34,15 +35,12 @@ export default function Experience() {
       <h2 className="section-title">{t.experience.title}</h2>
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
-        {/* Timeline: each role is a station on one line; a role still held is lit, the first one is larger */}
+        {/* Timeline: each role is a station on one line; the current role is the lit one */}
         <ol className="relative">
           {roles.map((exp, idx) => {
-            const current = !exp.endDate && !exp.periodLabel;
-            const main = idx === 0;
-            const period = exp.periodLabel
-              ? exp.periodLabel[locale]
-              : exp.startDate
-              ? `${formatMonth(exp.startDate, locale)} – ${exp.endDate ? formatMonth(exp.endDate, locale) : pt ? 'Atual' : 'Present'}`
+            const current = !exp.endDate;
+            const period = exp.startDate
+              ? `${formatMonth(exp.startDate, locale)} – ${exp.endDate ? formatMonth(exp.endDate, locale) : pt ? 'atual' : 'Present'}`
               : pt ? 'Atual' : 'Present';
             const last = idx === roles.length - 1;
 
@@ -64,14 +62,14 @@ export default function Experience() {
                     'absolute left-0 top-1.5 size-3 rounded-full border-2',
                     current ? 'border-now bg-now shadow-[0_0_0_5px_color-mix(in_srgb,var(--line-backend)_22%,transparent)]' : 'border-border-strong bg-bg-primary'
                   )} />
-                  <h3 className={cn('font-semibold tracking-tight leading-snug', main ? 'text-2xl sm:text-[1.75rem]' : 'text-lg sm:text-xl')}>
+                  <h3 className={cn('font-semibold tracking-tight leading-snug', current ? 'text-2xl sm:text-[1.75rem]' : 'text-lg sm:text-xl')}>
                     {exp.position[locale]}
                   </h3>
                   <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-secondary">
                     <span className="font-medium text-text-primary">{exp.company}</span>
                     <span className="inline-flex items-center gap-1"><MapPin aria-hidden="true" className="size-3.5" />{exp.location[locale]}</span>
                   </p>
-                  <p className={cn('mt-4 max-w-[68ch] leading-relaxed text-text-secondary', main ? 'text-[15px] sm:text-base' : 'text-sm sm:text-[15px]')}>
+                  <p className={cn('mt-4 max-w-[68ch] leading-relaxed text-text-secondary', current ? 'text-[15px] sm:text-base' : 'text-sm sm:text-[15px]')}>
                     {exp.description[locale]}
                   </p>
                   <ul className="mt-4 max-w-[72ch] space-y-2.5 text-sm leading-relaxed text-text-secondary">

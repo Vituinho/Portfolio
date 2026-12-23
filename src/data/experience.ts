@@ -9,20 +9,19 @@ export const experienceData: Experience[] = [
     },
     location: { en: 'Brazil', pt: 'Brasil' },
     startDate: '2026-08',
-    periodLabel: { en: '2026', pt: '2026' },
     description: {
-      en: "I worked in the IT area of a road transport company, developing its business systems, automating internal routines and supporting the people and equipment that used them.",
-      pt: 'Atuei na área de Tecnologia da Informação de uma transportadora rodoviária, desenvolvendo os sistemas de negócio, automatizando rotinas internas e dando suporte às pessoas e aos equipamentos que os usavam.'
+      en: "I work in the IT area of a road transport company, developing its business systems, automating internal routines and supporting the people and equipment that used them.",
+      pt: 'Atuo na área de Tecnologia da Informação de uma transportadora rodoviária, desenvolvendo os sistemas de negócio, automatizando rotinas internas e dando suporte às pessoas e aos equipamentos que os usavam.'
     },
     technologies: ['TypeScript', 'Next.js', 'Node.js', 'NestJS', 'Fastify', 'Laravel', 'Python', 'FastAPI', 'React Native', 'PostgreSQL', 'Prisma', 'AWS', 'Docker', 'GitHub Actions', 'Railway'],
     achievements: {
       en: [
-        'Built Givova One, a modular platform that brought operations, routing, driver payments and IT support under one login, with roles, auditing and encrypted data.',
-        'Built the driver payment system and Givova Sign, the electronic signature platform with individual links and an audit trail.',
-        'Developed the IT help desk and migrated its API from FastAPI to NestJS.',
-        'Developed the company website, its ANTT freight calculator, the Android app and the GVV Paraná online store.',
-        'Automated internal routines, such as checking freight XML documents against spreadsheets and collecting barcodes offline.',
-        'Provided technical support to users and worked on installations, infrastructure, backups and computer monitoring.'
+        'Develop Givova One, a modular platform that brings operations, routing, driver payments and IT support under one login, with roles, auditing and encrypted data.',
+        'Develop the driver payment system and Givova Sign, the electronic signature platform with individual links and an audit trail.',
+        'Develop the IT help desk, whose API I migrated its API from FastAPI to NestJS.',
+        'Develop the company website, its ANTT freight calculator, the Android app and the GVV Paraná online store.',
+        'Automate internal routines, such as checking freight XML documents against spreadsheets and collecting barcodes offline.',
+        'Provide technical support to users and work on installations, infrastructure, backups and computer monitoring.'
       ],
       pt: [
         'Desenvolvimento do Givova One, plataforma modular que reuniu operação, roteirização, pagamentos de motoristas e suporte de TI em um só acesso, com papéis, auditoria e dados cifrados.',

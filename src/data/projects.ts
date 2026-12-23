@@ -18,8 +18,8 @@ export const projectsData: Project[] = [
       pt: 'Plataforma corporativa modular que reúne as operações logísticas, financeiras e de suporte da Givova Transportes em um único sistema, com autenticação, permissões e cadastros compartilhados.'
     },
     longDescription: {
-      en: "Givova One consolidates the company's operational systems into a single modular monolith built with Next.js 16, TypeScript, Prisma 7 and PostgreSQL. Its modules cover operations and shipment monitoring (Harpia V2), route planning with truck routing and ANTT minimum freight reference, driver payments with approval workflows and IT support tickets, over a shared registry of drivers, vehicles and organizational records. The platform is private; during my time there it was in development and staging validation.",
-      pt: "O Givova One consolida os sistemas operacionais da empresa em um único monólito modular construído com Next.js 16, TypeScript, Prisma 7 e PostgreSQL. Seus módulos cobrem operação e monitoramento de cargas (Harpia V2), roteirização com rotas para caminhões e referência do piso mínimo da ANTT, pagamentos de motoristas com fluxos de aprovação e chamados de TI, sobre um cadastro compartilhado de motoristas, veículos e registros organizacionais. A plataforma é privada; durante a minha passagem, esteve em desenvolvimento e validação em homologação."
+      en: "Givova One consolidates the company's operational systems into a single modular monolith built with Next.js 16, TypeScript, Prisma 7 and PostgreSQL. Its modules cover operations and shipment monitoring (Harpia V2), route planning with truck routing and ANTT minimum freight reference, driver payments with approval workflows and IT support tickets, over a shared registry of drivers, vehicles and organizational records. The platform is private; it is in development and staging validation.",
+      pt: "O Givova One consolida os sistemas operacionais da empresa em um único monólito modular construído com Next.js 16, TypeScript, Prisma 7 e PostgreSQL. Seus módulos cobrem operação e monitoramento de cargas (Harpia V2), roteirização com rotas para caminhões e referência do piso mínimo da ANTT, pagamentos de motoristas com fluxos de aprovação e chamados de TI, sobre um cadastro compartilhado de motoristas, veículos e registros organizacionais. A plataforma é privada; está em desenvolvimento e validação em homologação."
     },
     coverLabel: { en: 'Operations → Logistics → Finance → Support', pt: 'Operação → Logística → Financeiro → Suporte' },
     technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Better Auth', 'Docker', 'GitHub Actions', 'Railway', 'AWS S3', 'Amazon SES', 'Playwright'],
@@ -47,7 +47,8 @@ export const projectsData: Project[] = [
       { src: '/images/projects/givova-sign/documents.webp', width: 1920, height: 1080, title: { en: "Document management", pt: "Gestão de documentos" }, alt: { en: "Searchable document list with signers, signing progress and status filters", pt: "Lista pesquisável de documentos com signatários, progresso das assinaturas e filtros por status" } },
       { src: '/images/projects/givova-sign/new-document.webp', width: 1920, height: 1080, title: { en: "New document and signers", pt: "Novo documento e signatários" }, alt: { en: "Document creation wizard: original file, default signers and individual signer invitations", pt: "Assistente de criação: arquivo original, signatários padrão e convites individuais" } },
       { src: '/images/projects/givova-sign/signature.webp', width: 1920, height: 1080, title: { en: "Signing experience", pt: "Experiência de assinatura" }, alt: { en: "Signer view of the PDF with the handwritten signature and the electronic signature confirmation", pt: "Visão do signatário com o PDF, a assinatura desenhada e a confirmação da assinatura eletrônica" } },
-      { src: '/images/projects/givova-sign/audit-trail.webp', width: 1920, height: 1080, title: { en: "Audit trail", pt: "Trilha de auditoria" }, alt: { en: "Chronological events for every document: sends, link opens, views and signatures", pt: "Eventos em ordem cronológica de cada documento: envios, aberturas de link, visualizações e assinaturas" } }
+      { src: '/images/projects/givova-sign/audit-trail.webp', width: 1920, height: 1080, title: { en: "Audit trail", pt: "Trilha de auditoria" }, alt: { en: "Chronological events for every document: sends, link opens, views and signatures", pt: "Eventos em ordem cronológica de cada documento: envios, aberturas de link, visualizações e assinaturas" } },
+      { src: '/images/projects/givova-sign/mobile-signing.webp', width: 1440, height: 810, title: {"en":"Signing on a phone","pt":"Assinatura no celular"}, alt: {"en":"Three phone screens: the document, the drawn signature and the confirmation, with a fictitious contract","pt":"Três telas no celular: o documento, a assinatura desenhada e a confirmação, com um contrato fictício"} }
     ],
     imageAlt: { en: 'Givova Sign dashboard with demonstration data', pt: 'Painel do Givova Sign com dados de demonstração' },
     title: { en: 'Givova Sign', pt: 'Givova Sign' },
@@ -112,6 +113,11 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-app', slug: 'givova-app',
+    image: '/images/projects/givova-app/telas.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-app/telas.webp', width: 1440, height: 810, title: {"en":"Home, sign-in and recovery","pt":"Início, acesso e recuperação"}, alt: {"en":"Android app running in an emulator: home with tracking, sign-in form and password recovery","pt":"Aplicativo Android em emulador: início com rastreamento, formulário de acesso e recuperação de senha"} }
+    ],
+    imageAlt: { en: "Three screens of the Givova Android app: home, sign-in and password recovery", pt: "Três telas do aplicativo Android da Givova: início, acesso e recuperação de senha" },
     title: { en: 'Givova Mobile App', pt: 'Aplicativo Givova' },
     description: {
       en: "The Android app of Givova Transportes: tracking and quote screens, plus consent-based location sharing during shifts for authorized employees.",
@@ -138,8 +144,12 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-pagamentos', slug: 'givova-pagamentos',
-    image: '/images/projects/givova-pagamentos.webp', imageKind: 'sanitized',
-    imageAlt: { en: 'Givova Pagamentos sign-in screen for corporate users', pt: 'Tela de acesso do Givova Pagamentos para usuários corporativos' },
+    image: '/images/projects/givova-pagamentos/visao-geral.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-pagamentos/visao-geral.webp', width: 1440, height: 810, title: {"en":"Overview","pt":"Visão geral"}, alt: {"en":"Payment queue with indicators by stage and fictitious requests, with masked documents","pt":"Fila de pagamentos com indicadores por etapa e solicitações fictícias, com documentos mascarados"} },
+      { src: '/images/projects/givova-pagamentos.webp', width: 1904, height: 940, title: {"en":"Sign-in","pt":"Acesso"}, alt: {"en":"Sign-in screen for corporate users","pt":"Tela de acesso para usuários corporativos"} }
+    ],
+    imageAlt: { en: "Givova Pagamentos overview with demonstration payment requests", pt: "Visão geral do Givova Pagamentos com solicitações de demonstração" },
     title: { en: 'Givova Pagamentos', pt: 'Givova Pagamentos' },
     description: {
       en: 'A business system for Givova Transportes that tracks every payment from request to receipt, with authentication, permissions and operational workflows.',
@@ -166,8 +176,14 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-ticketing', slug: 'givova-ticketing',
-    image: '/images/projects/givova-suporte.webp',
-    imageAlt: { en: 'Givova IT support home page with ticket creation and tracking options', pt: 'Página inicial do suporte de TI da Givova com abertura e acompanhamento de chamados' },
+    image: '/images/projects/givova-suporte/atendimento.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-suporte/atendimento.webp', width: 1440, height: 810, title: {"en":"Ticket handling","pt":"Atendimento"}, alt: {"en":"Ticket queue beside an open ticket with status, priority and resolve actions, with demonstration data","pt":"Fila de chamados ao lado de um chamado aberto com situação, prioridade e ações, com dados de demonstração"} },
+      { src: '/images/projects/givova-suporte/fila.webp', width: 1440, height: 810, title: {"en":"Queue","pt":"Fila"}, alt: {"en":"Technician queue with indicators and demonstration tickets","pt":"Fila do técnico com indicadores e chamados de demonstração"} },
+      { src: '/images/projects/givova-suporte/novo-chamado.webp', width: 1440, height: 810, title: {"en":"New ticket","pt":"Novo chamado"}, alt: {"en":"Form where employees choose the problem type to open a ticket","pt":"Formulário em que o colaborador escolhe o tipo de problema para abrir um chamado"} },
+      { src: '/images/projects/givova-suporte.webp', width: 1905, height: 941, title: {"en":"Help desk home","pt":"Página inicial"}, alt: {"en":"IT support home page with ticket creation and tracking options","pt":"Página inicial do suporte de TI com abertura e acompanhamento de chamados"} }
+    ],
+    imageAlt: { en: "Givova IT help desk technician panel with a demonstration ticket", pt: "Painel do técnico na central de chamados da Givova, com um chamado de demonstração" },
     title: { en: 'Givova Suporte', pt: 'Givova Suporte' },
     description: {
       en: "The IT help desk of Givova Transportes: employees open and follow tickets without a login, and technicians work a queue with statuses, messages and alerts.",
@@ -181,7 +197,7 @@ export const projectsData: Project[] = [
     technologies: ['TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Next.js', 'React', 'Tailwind CSS', 'PHP', 'Docker', 'Railway', 'cPanel'],
     coreTechnologies: ['NestJS', 'PostgreSQL', 'Next.js', 'PHP'],
     categoryLabel: { en: 'IT Support System', pt: 'Sistema de Suporte de TI' },
-    category: 'Business Systems', kind: 'professional', source: 'private', featured: true, status: 'live',
+    category: 'Business Systems', kind: 'professional', featured: true, status: 'live',
     myRole: { en: 'Development, API migration and deployment', pt: 'Desenvolvimento, migração da API e deploy' },
     highlights: {
       en: ["Ticket access key kept in the URL fragment and sent only in a request header.","Concurrent actions serialized with row locks in PostgreSQL.","Staged migration from FastAPI to NestJS with a read-only database report and verified transfer.","Containerized API on a private network behind a proxy with a route allow-list."],
@@ -194,6 +210,13 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-monitoring', slug: 'givova-monitoring',
+    image: '/images/projects/givova-monitor/painel.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-monitor/painel.webp', width: 1440, height: 810, title: {"en":"Dashboard","pt":"Painel"}, alt: {"en":"Online and offline computers, average processor and memory use and computers by department, all fictitious","pt":"Computadores online e offline, uso médio de processador e memória e máquinas por setor, todos fictícios"} },
+      { src: '/images/projects/givova-monitor/setores.webp', width: 1440, height: 810, title: {"en":"Departments","pt":"Setores"}, alt: {"en":"Computers grouped by department with online and offline counts, in demonstration mode","pt":"Computadores agrupados por setor com contagem de online e offline, em modo demonstração"} },
+      { src: '/images/projects/givova-monitor/alertas.webp', width: 1440, height: 810, title: {"en":"Alerts","pt":"Alertas"}, alt: {"en":"Active alerts for fictitious computers","pt":"Alertas ativos de computadores fictícios"} }
+    ],
+    imageAlt: { en: "PC monitoring dashboard in demonstration mode", pt: "Painel de monitoramento de PCs em modo demonstração" },
     title: { en: 'PC Monitoring', pt: 'Monitoramento de PCs' },
     description: {
       en: "Internal tool for the IT team to follow the health of the company's computers through a Windows agent and a web dashboard.",
@@ -248,8 +271,14 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-coleta', slug: 'givova-coleta',
-    image: '/images/projects/givova-coleta.webp', imageKind: 'sanitized',
-    imageAlt: { en: 'Givova Coleta dashboard for stock, loads, scans and collector devices, with operational data blurred', pt: 'Painel do Givova Coleta com estoque, cargas, leituras e coletores, com dados operacionais desfocados' },
+    image: '/images/projects/givova-coleta/painel.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/givova-coleta/painel.webp', width: 1440, height: 810, title: {"en":"Operations panel","pt":"Painel da operação"}, alt: {"en":"Stock, ready and pending loads, readings of the day and collector devices, with demonstration data","pt":"Estoque, cargas prontas e pendentes, leituras do dia e coletores, com dados de demonstração"} },
+      { src: '/images/projects/givova-coleta/cargas.webp', width: 1440, height: 810, title: {"en":"Loads","pt":"Cargas"}, alt: {"en":"Load cards with progress, missing volumes and dispatch action, with demonstration data","pt":"Cartões de carga com progresso, volumes em falta e ação de expedir, com dados de demonstração"} },
+      { src: '/images/projects/givova-coleta/estoque.webp', width: 1440, height: 810, title: {"en":"Production stock","pt":"Estoque de produção"}, alt: {"en":"Stock table by product with search and filters, with demonstration products","pt":"Tabela de estoque por produto com busca e filtros, com produtos de demonstração"} },
+      { src: '/images/projects/givova-coleta/coletor.webp', width: 1440, height: 810, title: {"en":"Web collector","pt":"Coletor web"}, alt: {"en":"Mobile collector screen ready to scan, with the loads ready to leave","pt":"Tela do coletor no celular pronta para ler, com as cargas prontas para sair"} }
+    ],
+    imageAlt: { en: "Givova Coleta panel with demonstration stock, loads and collectors", pt: "Painel do Givova Coleta com estoque, cargas e coletores de demonstração" },
     title: { en: 'Givova Coleta', pt: 'Givova Coleta' },
     description: {
       en: "Offline-first barcode collection for stock and load dispatch, running in the browser on Android collectors, phones and desktops, with a FastAPI backend.",
@@ -263,7 +292,7 @@ export const projectsData: Project[] = [
     technologies: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'C#', 'Windows CE'],
     coreTechnologies: ['FastAPI', 'PostgreSQL', 'Next.js', 'C#'],
     categoryLabel: { en: 'Collection Management System', pt: 'Sistema de Gestão de Coletas' },
-    category: 'Systems Integration', kind: 'professional', source: 'private', featured: false, status: 'live',
+    category: 'Systems Integration', kind: 'professional', source: 'private', featured: true, status: 'live',
     myRole: { en: 'Client, backend and admin panel development', pt: 'Desenvolvimento do cliente, backend e painel administrativo' },
     highlights: {
       en: ["Offline queue in IndexedDB; nothing is confirmed before being stored on the device.","Idempotent synchronization with a unique scan id enforced by the server.","Keyboard-wedge scanners, camera reading or typing on the same screen.","Migration path from a legacy Windows CE client to the web collector."],
@@ -280,8 +309,7 @@ export const projectsData: Project[] = [
     screens: [
       { src: '/images/projects/vmtech/home.webp', width: 1440, height: 810, title: {"en":"Home","pt":"Página inicial"}, alt: {"en":"Soluções VMTech homepage: custom systems and automations, with an order tracking example","pt":"Página inicial da Soluções VMTech: sistemas e automações sob medida, com um exemplo de acompanhamento de pedido"} },
       { src: '/images/projects/vmtech/demos.webp', width: 1440, height: 810, title: {"en":"Interactive demos","pt":"Demonstrações interativas"}, alt: {"en":"CRM demo with a pipeline of fictitious companies","pt":"Demonstração de CRM com um funil de empresas fictícias"} },
-      { src: '/images/projects/vmtech/solutions.webp', width: 1440, height: 810, title: {"en":"Solutions","pt":"Soluções"}, alt: {"en":"List of the five solution areas","pt":"Lista das cinco áreas de solução"} },
-      { src: '/images/projects/vmtech/cases.webp', width: 1440, height: 810, title: {"en":"Selected projects","pt":"Projetos selecionados"}, alt: {"en":"Selected project case studies on the site","pt":"Estudos de caso de projetos selecionados no site"} }
+      { src: '/images/projects/vmtech/solutions.webp', width: 1440, height: 810, title: {"en":"Solutions","pt":"Soluções"}, alt: {"en":"List of the five solution areas","pt":"Lista das cinco áreas de solução"} }
     ],
     imageAlt: { en: 'Soluções VMTech homepage', pt: 'Página inicial da Soluções VMTech' },
     title: { en: 'Soluções VMTech', pt: 'Soluções VMTech' },
@@ -332,7 +360,7 @@ export const projectsData: Project[] = [
       pt: "A versão 2 reconstrói o GuessWord como um produto de estudo em Next.js 16. Um catálogo curado de 600 palavras, do A1 ao C2, traz pronúncia, tradução e exemplos. A pessoa digita cada resposta, o servidor decide o que conta como conhecido e quando um nível é liberado, e agenda a próxima revisão. As contas usam Better Auth e os dados ficam no Neon PostgreSQL via Drizzle ORM. A versão 2 está em desenvolvimento; a publicação atual ainda serve a versão 1, feita com backend Laravel."
     },
     coverLabel: { en: 'Learn → Answer → Review', pt: 'Aprender → Responder → Revisar' },
-    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'Better Auth', 'Zod', 'Vitest', 'Playwright', 'Laravel'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'Better Auth', 'Zod', 'Vitest', 'Playwright'],
     coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Better Auth'],
     categoryLabel: { en: 'Language Learning Product', pt: 'Produto de Estudo de Inglês' },
     category: 'EdTech', kind: 'personal', source: 'open', featured: true, status: 'in-progress', year: 2026,
@@ -357,8 +385,8 @@ export const projectsData: Project[] = [
       pt: 'Jogo de digitação inspirado em animes, com batalhas PvP 1v1 via WebSocket, backend Node.js com servidor autoritativo e uma academia de digitação.'
     },
     longDescription: {
-      en: 'KeyForge turns touch-typing practice into a competitive game. In 1v1 battles, a Node.js/Fastify server is the only authority on damage, health and rewards, and both players receive identical word sequences from a shared seed, so no client can cheat by reporting its own results. Players authenticate with Better Auth and play over an authenticated WebSocket connection; progress, skins and statistics persist in PostgreSQL through Prisma. Solo modes, a typing academy with weak-key training and full English/Portuguese support complete the experience.',
-      pt: 'O KeyForge transforma a prática de digitação em um jogo competitivo. Nas batalhas 1v1, um servidor Node.js/Fastify é a única autoridade sobre dano, vida e recompensas, e os dois jogadores recebem sequências idênticas de palavras a partir de uma semente compartilhada, para que nenhum cliente trapaceie informando os próprios resultados. Os jogadores se autenticam com Better Auth e jogam por uma conexão WebSocket autenticada; progresso, skins e estatísticas ficam no PostgreSQL via Prisma. Modos solo, uma academia de digitação com treino de teclas fracas e suporte completo a inglês e português completam a experiência.'
+      en: 'KeyForge turns touch-typing practice into a competitive game. In 1v1 battles, a Node.js/Fastify server is the only authority on damage, health and rewards, and both players receive identical word sequences from a shared seed, so no client can cheat by reporting its own results. Players authenticate with Better Auth and play over an authenticated WebSocket connection; progress, skins and statistics persist in PostgreSQL through Prisma. Solo modes, a typing academy with weak-key training and full English/Portuguese support complete the experience. The public demo currently plays as a guest, with progress kept on the device; accounts and online PvP are offline there.',
+      pt: 'O KeyForge transforma a prática de digitação em um jogo competitivo. Nas batalhas 1v1, um servidor Node.js/Fastify é a única autoridade sobre dano, vida e recompensas, e os dois jogadores recebem sequências idênticas de palavras a partir de uma semente compartilhada, para que nenhum cliente trapaceie informando os próprios resultados. Os jogadores se autenticam com Better Auth e jogam por uma conexão WebSocket autenticada; progresso, skins e estatísticas ficam no PostgreSQL via Prisma. Modos solo, uma academia de digitação com treino de teclas fracas e suporte completo a inglês e português completam a experiência. A demonstração pública funciona hoje no modo visitante, com o progresso salvo no aparelho; contas e PvP online estão fora do ar nela.'
     },
     coverLabel: { en: 'Type → Battle → Progress', pt: 'Digitar → Batalhar → Evoluir' },
     technologies: ['TypeScript', 'Node.js', 'Fastify', 'WebSocket', 'Better Auth', 'Prisma', 'PostgreSQL', 'Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'Railway'],

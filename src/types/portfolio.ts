@@ -114,8 +114,6 @@ export interface Experience {
   employmentType?: 'full-time' | 'part-time' | 'contract' | 'internship' | 'apprenticeship' | 'freelance';
   startDate?: string;
   endDate?: string; // empty or "Present" / "Atual"
-  /** Replaces the computed period, for a past role whose end date is not published. */
-  periodLabel?: { en: string; pt: string };
   description: {
     en: string;
     pt: string;

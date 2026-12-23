@@ -41,9 +41,9 @@ export const pt: Translations = {
   },
   projects: {
     title: "Projetos",
-    subtitle: "Produtos que concebo e desenvolvo por conta própria, seguidos dos sistemas de negócio em que trabalhei na Givova Transportes.",
+    subtitle: "Produtos que concebo e desenvolvo por conta própria, seguidos dos sistemas de negócio em que trabalho na Givova Transportes.",
     groupProfessional: "Experiência profissional na Givova Transportes",
-    groupProfessionalLead: "Sistemas que desenvolvi enquanto trabalhei lá. Pertencem à empresa, por isso código e dados são privados e só o site público tem link.",
+    groupProfessionalLead: "Sistemas que desenvolvo ou em que atuo por lá. Pertencem à empresa, por isso código e dados são privados e só o site público tem link.",
     groupPersonal: "Meus produtos",
     groupPersonalLead: "Produtos e iniciativas minhas, da ideia à infraestrutura.",
     professional: "Projeto profissional",

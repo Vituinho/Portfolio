@@ -16,6 +16,7 @@ const personJsonLd = {
   url: siteUrl,
   image: new URL(profileData.avatarUrl, siteUrl).toString(),
   jobTitle: profileData.title.en,
+  worksFor: { "@type": "Organization", name: "Givova Transportes", url: "https://givovatransportes.com.br" },
   address: { "@type": "PostalAddress", addressCountry: "BR" },
   knowsLanguage: ["pt-BR", "en"],
   knowsAbout: ["Backend engineering", "Cloud infrastructure", "APIs", "Automation", "Node.js", "NestJS", "TypeScript", "Python", "FastAPI", "PostgreSQL", "AWS"],

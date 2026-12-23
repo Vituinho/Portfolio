@@ -67,7 +67,7 @@ export default function Hero() {
               <Image src={profileData.avatarUrl} alt={t.hero.avatarAlt} fill priority sizes="44px" className="object-cover" />
             </div>
             <p className="min-w-0 text-sm leading-snug">
-              <span className="block font-medium">{profileData.title[locale]}</span>
+              <span className="block font-medium">{pt ? 'Engenheiro de Software na Givova Transportes' : 'Software Engineer at Givova Transportes'}</span>
               <span className="block text-text-secondary">{pt ? `Brasil, ${profileData.age} anos` : `Brazil, ${profileData.age} years old`}</span>
             </p>
           </div>
