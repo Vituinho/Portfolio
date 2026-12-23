@@ -56,8 +56,8 @@ export interface Project {
   };
   image?: string;
   imageAlt?: { en: string; pt: string };
-  /** 'mockup': illustrative interface with synthetic data; 'sanitized': real screenshot with sensitive data hidden. */
-  imageKind?: 'mockup' | 'sanitized' | 'demo';
+  /** 'mockup': illustrative interface with synthetic data; 'sanitized': real screenshot with sensitive data hidden; 'published': captured from the public site. */
+  imageKind?: 'mockup' | 'sanitized' | 'demo' | 'published';
   /** Real screenshots shown as a carousel; the first one is the cover. */
   screens?: ProjectScreen[];
   galleryImages?: string[];

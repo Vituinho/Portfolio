@@ -9,7 +9,7 @@ import TechLogo from '../ui/TechLogo';
 import { ArrowRight, Download, Globe, Award } from 'lucide-react';
 import Image from 'next/image';
 
-const primaryStack = ['TypeScript', 'Node.js', 'NestJS', 'Next.js', 'Python', 'PostgreSQL', 'AWS', 'Docker'];
+const primaryStack = ['TypeScript', 'Node.js', 'NestJS', 'Next.js', 'React', 'Python', 'Laravel', 'PostgreSQL', 'AWS', 'Docker'];
 
 const lineVar = (domain: StackDomain) => `var(--line-${domain})`;
 
@@ -19,7 +19,7 @@ function LayersCard({ locale }: { locale: 'en' | 'pt' }) {
     <figure aria-labelledby="layers-title" aria-describedby="layers-summary" className="rise-in relative min-w-0 rounded-2xl border border-border-custom bg-bg-card/85 p-5 sm:p-7 backdrop-blur-sm [animation-delay:120ms] shadow-[inset_0_1px_0_0_color-mix(in_srgb,var(--text-primary)_7%,transparent),0_40px_80px_-48px_rgb(0_0_0/0.65)]">
       <figcaption className="mb-6">
         <p id="layers-title" className="font-display text-lg sm:text-xl font-semibold tracking-tight">{pt ? 'Como construo software' : 'How I build software'}</p>
-        <p id="layers-summary" className="mt-1 text-sm leading-relaxed text-text-secondary">{pt ? 'Da interface à nuvem: as camadas que projeto e mantenho em produção.' : 'From the interface to the cloud: the layers I design and run in production.'}</p>
+        <p id="layers-summary" className="mt-1 text-sm leading-relaxed text-text-secondary">{pt ? 'Da interface à nuvem: as camadas que projeto, desenvolvo e publico.' : 'From the interface to the cloud: the layers I design, build and ship.'}</p>
       </figcaption>
       <div className="relative">
         <span aria-hidden="true" className="route-packet" />
@@ -74,7 +74,7 @@ export default function Hero() {
 
           <h1 className="font-bold text-[clamp(2.875rem,8.5vw,4.75rem)] leading-[0.95] tracking-[-0.045em]">{profileData.name}</h1>
           <p className="mt-4 sm:mt-5 font-display text-[clamp(1.5rem,3.2vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.025em]">
-            {profileData.title[locale]}
+            {pt ? 'Sistemas, APIs e produtos digitais' : 'Systems, APIs and digital products'}
           </p>
           <p className="mt-5 max-w-[52ch] text-base sm:text-lg leading-relaxed text-text-secondary">{profileData.shortIntro[locale]}</p>
 

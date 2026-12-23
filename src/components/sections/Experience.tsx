@@ -13,8 +13,9 @@ import { cn } from '@/lib/utils';
 function formatMonth(value: string, locale: 'en' | 'pt') {
   const [year, month] = value.split('-').map(Number);
   if (!month) return String(year);
-  return new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(Date.UTC(year, month - 1, 1)));
+  const date = new Date(Date.UTC(year, month - 1, 1));
+  if (locale === 'en') return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
+  return `${new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' }).format(date).replace('.', '')}/${year}`;
 }
 
 // Non-technical skills shown in Portuguese; tool and product names stay as they are.
@@ -39,7 +40,7 @@ export default function Experience() {
           {roles.map((exp, idx) => {
             const current = !exp.endDate;
             const period = exp.startDate
-              ? `${formatMonth(exp.startDate, locale)} – ${exp.endDate ? formatMonth(exp.endDate, locale) : pt ? 'Atual' : 'Present'}`
+              ? `${formatMonth(exp.startDate, locale)} – ${exp.endDate ? formatMonth(exp.endDate, locale) : pt ? 'atual' : 'Present'}`
               : pt ? 'Atual' : 'Present';
             const last = idx === roles.length - 1;
 

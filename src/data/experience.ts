@@ -10,24 +10,26 @@ export const experienceData: Experience[] = [
     location: { en: 'Brazil', pt: 'Brasil' },
     startDate: '2026-08',
     description: {
-      en: "I develop and evolve Givova Transportes' enterprise systems, from data modeling and business logic to APIs, integrations, infrastructure and security.",
-      pt: 'Desenvolvo e evoluo os sistemas corporativos da Givova Transportes, da modelagem de dados e regras de negócio a APIs, integrações, infraestrutura e segurança.'
+      en: "I work in the IT area of a road transport company, developing its business systems, automating internal routines and supporting the people and equipment that use them.",
+      pt: 'Atuo na área de Tecnologia da Informação de uma transportadora rodoviária, desenvolvendo os sistemas de negócio, automatizando rotinas internas e dando suporte às pessoas e aos equipamentos que os usam.'
     },
-    technologies: ['TypeScript', 'Next.js', 'Node.js', 'Python', 'FastAPI', 'Laravel', 'PostgreSQL', 'Prisma', 'AWS', 'Docker', 'GitHub Actions', 'Railway'],
+    technologies: ['TypeScript', 'Next.js', 'Node.js', 'NestJS', 'Fastify', 'Laravel', 'Python', 'FastAPI', 'React Native', 'PostgreSQL', 'Prisma', 'AWS', 'Docker', 'GitHub Actions', 'Railway'],
     achievements: {
       en: [
-        'Develop and enhance enterprise systems, including data modeling, business logic, REST APIs, webhooks and third-party integrations.',
-        'Consolidate logistics and administrative systems into Givova One, a modular platform with centralized authentication, RBAC, business-unit access control, auditing and transactional consistency.',
-        'Build Givova Sign, an electronic signature platform with individual signing links, private document storage and signed PDF generation.',
-        'Implement infrastructure and security with AWS, Docker, Railway and GitHub Actions; manage automated tests, database migrations and backup recovery.',
-        'Automate processes with XML documents and Google Sheets, and use generative AI for analysis, development, debugging and code review.'
+        'Develop Givova One, a modular platform that brings operations, routing, driver payments and IT support under one login, with roles, auditing and encrypted data.',
+        'Develop the driver payment system and Givova Sign, the electronic signature platform with individual links and an audit trail.',
+        'Develop the IT help desk, whose API I migrated from FastAPI to NestJS.',
+        'Develop the company website, its ANTT freight calculator, the Android app and the GVV Paraná online store.',
+        'Automate internal routines, such as checking freight XML documents against spreadsheets and collecting barcodes offline.',
+        'Provide technical support to users and work on installations, infrastructure, backups and computer monitoring.'
       ],
       pt: [
-        'Desenvolvimento e evolução de sistemas corporativos, com modelagem de dados, regras de negócio, APIs REST, webhooks e integrações com serviços externos.',
-        'Consolidação de sistemas logísticos e administrativos no Givova One, plataforma modular com autenticação centralizada, RBAC, controle por unidade, auditoria e consistência transacional.',
-        'Desenvolvimento do Givova Sign, plataforma de assinatura eletrônica com links individuais, armazenamento privado de documentos e geração do PDF assinado.',
-        'Implementação de infraestrutura e segurança com AWS, Docker, Railway e GitHub Actions; testes automatizados, migrações e recuperação de backups.',
-        'Automação de processos com documentos XML e Google Sheets, e uso de IA generativa para análise, desenvolvimento, depuração e revisão de código.'
+        'Desenvolvimento do Givova One, plataforma modular que reúne operação, roteirização, pagamentos de motoristas e suporte de TI em um só acesso, com papéis, auditoria e dados cifrados.',
+        'Desenvolvimento do sistema de pagamentos de motoristas e do Givova Sign, plataforma de assinatura eletrônica com links individuais e trilha de auditoria.',
+        'Desenvolvimento da central de chamados de TI e migração da API de FastAPI para NestJS.',
+        'Desenvolvimento do site da empresa, da calculadora de frete ANTT, do aplicativo Android e da loja online GVV Paraná.',
+        'Automação de rotinas internas, como a conferência de XML de frete com planilhas e a coleta offline de códigos de barras.',
+        'Suporte técnico a usuários, instalações, infraestrutura, backups e monitoramento de computadores.'
       ]
     }
   },

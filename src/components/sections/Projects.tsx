@@ -13,8 +13,8 @@ import Image from 'next/image';
 
 type Locale = 'en' | 'pt';
 
-const professionalOrder = ['givova-one', 'givova-sign', 'givova-website', 'gvv-parana', 'givova-pagamentos', 'givova-ticketing', 'givova-coleta'];
-const personalOrder = ['keyforge', 'je-parle-francais', 'guessword', 'eventhub'];
+const professionalOrder = ['givova-one', 'givova-pagamentos', 'givova-ticketing', 'givova-coleta', 'givova-monitoring', 'givova-app', 'givova-sign', 'givova-website', 'gvv-parana'];
+const personalOrder = ['vmtech', 'guessword', 'keyforge', 'je-parle-francais', 'trippath', 'eventhub'];
 const byOrder = (order: string[]) => (a: Project, b: Project) => order.indexOf(a.id) - order.indexOf(b.id);
 
 const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -42,7 +42,7 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
           screens={project.screens}
           locale={locale}
           label={`${project.title[locale]}: ${t.projects.screensLabel}`}
-          badge={t.projects.demoLabel}
+          badge={project.imageKind === 'published' ? t.projects.publishedLabel : t.projects.demoLabel}
           sizes={sizes}
         />
       ) : (
@@ -59,7 +59,7 @@ function ProjectMedia({ project, locale, sizes, className }: { project: Project;
           />
           {project.imageKind && (
             <span className="absolute bottom-2.5 left-2.5 rounded-md border border-white/15 bg-black/70 px-2 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-              {project.imageKind === 'mockup' ? t.projects.mockupLabel : project.imageKind === 'demo' ? t.projects.demoLabel : t.projects.sanitizedLabel}
+              {project.imageKind === 'mockup' ? t.projects.mockupLabel : project.imageKind === 'demo' ? t.projects.demoLabel : project.imageKind === 'published' ? t.projects.publishedLabel : t.projects.sanitizedLabel}
             </span>
           )}
           </>
@@ -173,6 +173,7 @@ export default function Projects() {
   const [kind, setKind] = useState('all');
   const [tech, setTech] = useState('all');
   const [showMore, setShowMore] = useState(false);
+  const [showMoreWork, setShowMoreWork] = useState(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const technologies = Array.from(new Set(projectsData.flatMap(p => p.technologies))).sort((a, b) => a.localeCompare(b));
@@ -200,7 +201,9 @@ export default function Projects() {
   const sourceLabel = (project: Project) => project.source === 'private'
     ? t.projects.privateSource : project.source === 'public' ? t.projects.publicSource : project.source === 'open' ? t.projects.openSource : null;
 
-  const [lead, ...restProfessional] = professional;
+  const [lead, ...restProfessional] = filtering ? professional : professional.filter(p => p.featured);
+  const professionalMore = filtering ? [] : professional.filter(p => !p.featured);
+  const card = (project: Project) => <ProjectCard key={project.id} project={project} locale={locale} onDetails={() => setActiveProject(project)} />;
 
   return (
     <section id="projects" className="section-shell">
@@ -230,8 +233,30 @@ export default function Projects() {
         </div>
       </div>
 
-      {professional.length > 0 && (
+      {personal.length > 0 && (
         <div className="mb-16">
+          <div className="mb-6 flex flex-col gap-1 border-l-2 border-line-frontend pl-4">
+            <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{t.projects.groupPersonal}</h3>
+            <p className="text-sm text-text-secondary">{t.projects.groupPersonalLead}</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {(filtering ? personal : personalFeatured).map(card)}
+          </div>
+          {!filtering && personalMore.length > 0 && (
+            <div className="mt-8">
+              <button type="button" onClick={() => setShowMore(!showMore)} aria-expanded={showMore} aria-controls="more-projects" className="action-link border border-border-custom mb-6 hover:bg-bg-secondary">
+                {showMore ? t.projects.hideMore : t.projects.moreProjects} ({personalMore.length})
+              </button>
+              <div id="more-projects" hidden={!showMore} className="grid md:grid-cols-2 gap-6 lg:gap-8">
+                {personalMore.map(card)}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {professional.length > 0 && (
+        <div>
           <div className="mb-6 flex flex-col gap-1 border-l-2 border-line-backend pl-4">
             <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{t.projects.groupProfessional}</h3>
             <p className="text-sm text-text-secondary">{t.projects.groupProfessionalLead}</p>
@@ -240,29 +265,17 @@ export default function Projects() {
             {lead && <ProjectCard project={lead} locale={locale} lead onDetails={() => setActiveProject(lead)} />}
             {restProfessional.length > 0 && (
               <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-                {restProfessional.map(project => <ProjectCard key={project.id} project={project} locale={locale} onDetails={() => setActiveProject(project)} />)}
+                {restProfessional.map(card)}
               </div>
             )}
           </div>
-        </div>
-      )}
-
-      {personal.length > 0 && (
-        <div>
-          <div className="mb-6 flex flex-col gap-1 border-l-2 border-line-frontend pl-4">
-            <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">{t.projects.groupPersonal}</h3>
-            <p className="text-sm text-text-secondary">{t.projects.groupPersonalLead}</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-            {(filtering ? personal : personalFeatured).map(project => <ProjectCard key={project.id} project={project} locale={locale} onDetails={() => setActiveProject(project)} />)}
-          </div>
-          {!filtering && personalMore.length > 0 && (
+          {professionalMore.length > 0 && (
             <div className="mt-8">
-              <button type="button" onClick={() => setShowMore(!showMore)} aria-expanded={showMore} aria-controls="more-projects" className="action-link border border-border-custom mb-6 hover:bg-bg-secondary">
-                {showMore ? t.projects.hideMore : t.projects.moreProjects} ({personalMore.length})
+              <button type="button" onClick={() => setShowMoreWork(!showMoreWork)} aria-expanded={showMoreWork} aria-controls="more-work" className="action-link border border-border-custom mb-6 hover:bg-bg-secondary">
+                {showMoreWork ? t.projects.hideMoreWork : t.projects.moreWork} ({professionalMore.length})
               </button>
-              <div id="more-projects" hidden={!showMore} className="grid md:grid-cols-2 gap-6 lg:gap-8">
-                {personalMore.map(project => <ProjectCard key={project.id} project={project} locale={locale} onDetails={() => setActiveProject(project)} />)}
+              <div id="more-work" hidden={!showMoreWork} className="grid md:grid-cols-2 gap-6 lg:gap-8">
+                {professionalMore.map(card)}
               </div>
             </div>
           )}
