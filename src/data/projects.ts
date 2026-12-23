@@ -18,11 +18,11 @@ export const projectsData: Project[] = [
       pt: 'Plataforma corporativa modular que reúne as operações logísticas, financeiras e de suporte da Givova Transportes em um único sistema, com autenticação, permissões e cadastros compartilhados.'
     },
     longDescription: {
-      en: "Givova One consolidates the company's operational systems, some of them previously separate or inherited, into a single modular monolith built with Next.js 16, TypeScript, Prisma 7 and PostgreSQL. Its modules cover operational management and shipment monitoring (Harpia V2), logistics planning with geolocation, route calculation and freight estimates (Route Planner), financial requests and approval workflows (Payments), and ticket management with operational indicators (IT Support), all on top of a centralized registry of drivers, vehicles and organizational records. The platform is private and currently under development and staging validation.",
-      pt: 'O Givova One consolida os sistemas operacionais da empresa, alguns antes separados ou herdados, em um único monólito modular construído com Next.js 16, TypeScript, Prisma 7 e PostgreSQL. Seus módulos cobrem gestão operacional e monitoramento de cargas (Harpia V2), planejamento logístico com geolocalização, cálculo de rotas e estimativa de frete (Roteirizador), solicitações financeiras e fluxos de aprovação (Pagamentos) e gestão de chamados com indicadores operacionais (Suporte TI), tudo sobre um cadastro centralizado de motoristas, veículos e registros organizacionais. A plataforma é privada e está em desenvolvimento e validação em homologação.'
+      en: "Givova One consolidates the company's operational systems into a single modular monolith built with Next.js 16, TypeScript, Prisma 7 and PostgreSQL. Its modules cover operations and shipment monitoring (Harpia V2), route planning with truck routing and ANTT minimum freight reference, driver payments with approval workflows and IT support tickets, over a shared registry of drivers, vehicles and organizational records. The platform is private; during my time there it was in development and staging validation.",
+      pt: "O Givova One consolida os sistemas operacionais da empresa em um único monólito modular construído com Next.js 16, TypeScript, Prisma 7 e PostgreSQL. Seus módulos cobrem operação e monitoramento de cargas (Harpia V2), roteirização com rotas para caminhões e referência do piso mínimo da ANTT, pagamentos de motoristas com fluxos de aprovação e chamados de TI, sobre um cadastro compartilhado de motoristas, veículos e registros organizacionais. A plataforma é privada; durante a minha passagem, esteve em desenvolvimento e validação em homologação."
     },
     coverLabel: { en: 'Operations → Logistics → Finance → Support', pt: 'Operação → Logística → Financeiro → Suporte' },
-    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Better Auth', 'Docker', 'GitHub Actions', 'Railway'],
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Better Auth', 'Docker', 'GitHub Actions', 'Railway', 'AWS S3', 'Amazon SES', 'Playwright'],
     coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Docker'],
     categoryLabel: { en: 'Enterprise Management Platform', pt: 'Plataforma de Gestão Empresarial' },
     category: 'Enterprise Platform', kind: 'professional', source: 'private', featured: true, status: 'staging',
@@ -31,8 +31,8 @@ export const projectsData: Project[] = [
       pt: 'Engenharia da plataforma: arquitetura, autenticação e permissões, modelagem de dados, consolidação dos sistemas existentes, testes e CI/CD'
     },
     highlights: {
-      en: ['Modular architecture with centralized authentication and authorization (Better Auth).', 'Role-based permissions, access control by business unit and audit trails.', 'A canonical registry of drivers, vehicles and organizational records shared by every module.', 'Route planning with Nearest Neighbor and 2-opt heuristics and OpenRouteService.', 'Database migrations, unit, integration and browser (E2E) tests, CI/CD and a staging environment.'],
-      pt: ['Arquitetura modular com autenticação e autorização centralizadas (Better Auth).', 'Permissões por perfil, controle de acesso por unidade e trilhas de auditoria.', 'Cadastro canônico de motoristas, veículos e registros organizacionais compartilhado por todos os módulos.', 'Roteirização com as heurísticas Nearest Neighbor e 2-opt e OpenRouteService.', 'Migrações de banco, testes unitários, de integração e de navegador (E2E), CI/CD e ambiente de homologação.']
+      en: ["Modular architecture with centralized authentication (Better Auth), roles, business-unit access control and audit trails.","Payments module with segregation of duties enforced on the server: whoever registers a request cannot approve or pay it.","TOTP second factor for sensitive operations and encrypted banking data and attachments (AES-GCM).","Route planning with Nearest Neighbor and 2-opt heuristics and OpenRouteService.","Encrypted PostgreSQL backups with restore verification, scheduled on Linux.","Database migrations with unit, integration and browser (E2E) tests in CI."],
+      pt: ["Arquitetura modular com autenticação centralizada (Better Auth), papéis, controle de acesso por unidade e trilhas de auditoria.","Módulo de Pagamentos com segregação de funções aplicada no servidor: quem registra uma solicitação não pode aprová-la nem pagá-la.","Segundo fator TOTP para operações sensíveis e dados bancários e anexos cifrados (AES-GCM).","Roteirização com as heurísticas Nearest Neighbor e 2-opt e OpenRouteService.","Backups cifrados do PostgreSQL com verificação de restauração, agendados em Linux.","Migrações de banco com testes unitários, de integração e de navegador (E2E) em CI."]
     },
     challenges: {
       en: 'Replace separate, partly inherited operational systems with one secure platform that shares users, permissions and records.',
@@ -56,12 +56,12 @@ export const projectsData: Project[] = [
       pt: 'Plataforma privada de assinatura eletrônica e gestão de documentos que digitaliza as assinaturas corporativas, do convite individual ao PDF final assinado.'
     },
     longDescription: {
-      en: 'Givova Sign is designed to replace paper-based signing workflows. Administrators manage documents and send each signer a secure, individual invitation with a unique link. Signers draw a handwritten electronic signature on screen, also on mobile devices, and the platform generates the final signed PDF with an audit trail. Documents are kept in private storage on AWS S3, emails are sent through AWS SES, data lives in PostgreSQL, and backups with a validated recovery procedure protect against data loss. The backend runs in production on Railway, with automated tests and CI/CD.',
-      pt: 'O Givova Sign foi projetado para substituir os fluxos de assinatura em papel. Administradores gerenciam documentos e enviam a cada signatário um convite individual e seguro, com link único. Os signatários desenham a assinatura eletrônica na tela, inclusive em dispositivos móveis, e a plataforma gera o PDF final assinado com trilha de auditoria. Os documentos ficam em armazenamento privado no AWS S3, os e-mails são enviados pelo AWS SES, os dados ficam no PostgreSQL e backups com recuperação validada protegem contra perda de dados. O backend roda em produção no Railway, com testes automatizados e CI/CD.'
+      en: "Givova Sign replaces paper-based signing. An administrator uploads a PDF, registers the signers, places the signature fields and sends each person an individual link. Signers draw their signature on screen, also on mobile, and the platform generates the final PDF with an audit record. A Fastify API with Prisma and PostgreSQL serves a React panel; files are encrypted in a private bucket, emails go through Amazon SES and encrypted backups go to AWS S3. It is an electronic signature with an audit trail, not an ICP-Brasil qualified digital signature.",
+      pt: "O Givova Sign substitui a assinatura em papel. A administração envia um PDF, cadastra os signatários, posiciona os campos e dispara um link individual para cada pessoa. O signatário desenha a assinatura na tela, inclusive no celular, e a plataforma gera o PDF final com comprovante de auditoria. Uma API Fastify com Prisma e PostgreSQL atende um painel React; os arquivos ficam cifrados em um bucket privado, os e-mails saem pelo Amazon SES e os backups cifrados vão para o AWS S3. É uma assinatura eletrônica com trilha de auditoria, não uma assinatura digital qualificada ICP-Brasil."
     },
     coverLabel: { en: 'Upload → Invite → Sign → PDF', pt: 'Envio → Convite → Assinatura → PDF' },
-    technologies: ['PostgreSQL', 'AWS S3', 'Amazon SES', 'Railway', 'CI/CD'],
-    coreTechnologies: ['PostgreSQL', 'AWS S3', 'Amazon SES', 'Railway'],
+    technologies: ['TypeScript', 'React', 'Node.js', 'Fastify', 'Prisma', 'PostgreSQL', 'Better Auth', 'Tailwind CSS', 'Docker', 'Terraform', 'AWS S3', 'Amazon SES', 'Railway', 'CI/CD'],
+    coreTechnologies: ['React', 'Fastify', 'PostgreSQL', 'Prisma', 'Amazon SES'],
     categoryLabel: { en: 'Electronic Signature Platform', pt: 'Plataforma de Assinatura Eletrônica' },
     category: 'Enterprise Platform', kind: 'professional', source: 'private', featured: true, status: 'live',
     myRole: {
@@ -69,8 +69,8 @@ export const projectsData: Project[] = [
       pt: 'Desenvolvimento full stack, fluxo de assinatura, armazenamento de documentos e infraestrutura'
     },
     highlights: {
-      en: ['Secure, individual signing invitations with unique signer links.', 'Handwritten electronic signatures drawn on screen, with mobile PDF rendering.', 'Signed PDF generation with an audit trail.', 'Private document storage on AWS S3 and email delivery through AWS SES.', 'Backups with a validated recovery procedure, automated tests and CI/CD.'],
-      pt: ['Convites de assinatura individuais e seguros, com link único por signatário.', 'Assinatura eletrônica desenhada na tela, com renderização de PDF em dispositivos móveis.', 'Geração do PDF assinado com trilha de auditoria.', 'Armazenamento privado de documentos no AWS S3 e envio de e-mails pelo AWS SES.', 'Backups com recuperação validada, testes automatizados e CI/CD.']
+      en: ["Individual signing links, delegated signing and alternative signer groups, with scheduled sending.","Administrator access with Argon2id passwords, mandatory TOTP and revocable sessions.","Files encrypted with AES-256-GCM and checked by SHA-256 on every read; no public PDF URLs.","Final PDF generation with pdf-lib and an audit record.","Encrypted, verified backups, with AWS resources described in Terraform."],
+      pt: ["Links individuais de assinatura, delegação e grupos de signatários alternativos, com envio agendado.","Acesso administrativo com senha Argon2id, TOTP obrigatório e sessões revogáveis.","Arquivos cifrados com AES-256-GCM e conferidos por SHA-256 a cada leitura; nenhum PDF com URL pública.","Geração do PDF final com pdf-lib e comprovante de auditoria.","Backups cifrados e verificados, com os recursos AWS descritos em Terraform."]
     },
     challenges: {
       en: 'Move corporate document signing off paper while keeping documents private and every signature traceable.',
@@ -79,27 +79,31 @@ export const projectsData: Project[] = [
   },
   {
     id: 'givova-website', slug: 'givova-website',
-    image: '/images/projects/givova-transportes.webp',
+    image: '/images/projects/givova-website/home.webp', imageKind: 'published',
+    screens: [
+      { src: '/images/projects/givova-website/home.webp', width: 1440, height: 810, title: {"en":"Home","pt":"Página inicial"}, alt: {"en":"Givova Transportes homepage with logistics services, quote and tracking options","pt":"Página inicial da Givova Transportes com serviços de logística, cotação e rastreamento"} },
+      { src: '/images/projects/givova-website/antt.webp', width: 1440, height: 810, title: {"en":"ANTT minimum freight","pt":"Piso mínimo ANTT"}, alt: {"en":"Public minimum freight calculator with vehicle selection, route fields and a map","pt":"Calculadora pública do piso mínimo de frete com escolha de veículo, campos de rota e mapa"} }
+    ],
     imageAlt: { en: 'Givova Transportes homepage with logistics services, quotation and tracking options', pt: 'Página inicial da Givova Transportes com serviços de logística, cotação e rastreamento' },
     title: { en: 'Givova Transportes', pt: 'Givova Transportes' },
     description: {
-      en: 'The corporate website of a Brazilian road transport and logistics company, with B2B quote requests, shipment tracking and service pages.',
-      pt: 'Site corporativo de uma transportadora rodoviária brasileira, com solicitação de cotações B2B, rastreamento de cargas e páginas de serviços.'
+      en: 'The corporate website of a Brazilian road transport and logistics company, with B2B quote requests, shipment tracking and an ANTT minimum freight calculator.',
+      pt: 'Site corporativo de uma transportadora rodoviária brasileira, com solicitação de cotações B2B, rastreamento de cargas e calculadora do piso mínimo da ANTT.'
     },
     longDescription: {
-      en: "A rebuild of the Givova Transportes website as a fast, mostly pre-rendered Next.js site. It presents the company's road, air, dedicated and less-than-truckload freight services, a coverage map of the states it serves and a shipment tracking entry point. Quote and contact forms are validated with Zod on both client and server, and server-side services handle rate limiting and delivery. Vitest, Playwright and axe cover business rules, user flows and accessibility.",
-      pt: 'Uma reconstrução do site da Givova Transportes como um site Next.js rápido e majoritariamente pré-renderizado. Ele apresenta os serviços de transporte rodoviário, frete aéreo, carga dedicada e carga fracionada, um mapa de cobertura dos estados atendidos e o acesso ao rastreamento de cargas. Os formulários de cotação e contato são validados com Zod no cliente e no servidor, e serviços no servidor cuidam do limite de requisições e do envio. Vitest, Playwright e axe cobrem regras de negócio, fluxos de usuário e acessibilidade.'
+      en: "A rebuild of the Givova Transportes website as a fast Next.js site. It presents the freight services, a coverage map and a shipment tracking entry point, and it grew to include a public ANTT minimum freight calculator that draws the truck route on a map and estimates tolls, the download page of the company's Android app and a private fleet dashboard. Quote and contact forms are validated with Zod on client and server, with rate limiting.",
+      pt: "Uma reconstrução do site da Givova Transportes como um site Next.js rápido. Ele apresenta os serviços de transporte, um mapa de cobertura e o acesso ao rastreamento, e passou a incluir uma calculadora pública do piso mínimo de frete da ANTT, que desenha a rota do caminhão no mapa e estima pedágios, a página de download do aplicativo Android da empresa e um painel privado de frota. Os formulários de cotação e contato são validados com Zod no cliente e no servidor, com limite de requisições."
     },
     coverLabel: { en: 'Company → Services → Quote', pt: 'Empresa → Serviços → Cotação' },
-    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Zod', 'React Hook Form', 'Vitest', 'Playwright', 'cPanel'],
-    coreTechnologies: ['Next.js', 'TypeScript', 'Zod', 'Playwright'],
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MapLibre', 'Supabase', 'PostgreSQL', 'Zod', 'React Hook Form', 'Vitest', 'Playwright', 'cPanel'],
+    coreTechnologies: ['Next.js', 'TypeScript', 'MapLibre', 'Zod', 'Playwright'],
     categoryLabel: { en: 'Corporate Website', pt: 'Site Corporativo' },
     category: 'Corporate Website', kind: 'professional', source: 'private', featured: true, status: 'live',
     demoUrl: 'https://givovatransportes.com.br',
     myRole: { en: 'Full-stack development and deployment', pt: 'Desenvolvimento full stack e deploy' },
     highlights: {
-      en: ['Quote and contact forms validated with Zod on client and server, with rate limiting.', 'Service, segment and tracking pages pre-rendered for speed and SEO.', 'Unit, end-to-end and accessibility tests with Vitest, Playwright and axe.'],
-      pt: ['Formulários de cotação e contato validados com Zod no cliente e no servidor, com limite de requisições.', 'Páginas de serviços, segmentos e rastreamento pré-renderizadas para desempenho e SEO.', 'Testes unitários, end-to-end e de acessibilidade com Vitest, Playwright e axe.']
+      en: ["Public ANTT minimum freight calculator with route map and toll estimates built from open data and official tariffs.","Private dashboard with live shifts, trip history and routes of the mobile app users.","Quote and contact forms validated with Zod on client and server, with rate limiting.","Unit, end-to-end and accessibility tests with Vitest, Playwright and axe."],
+      pt: ["Calculadora pública do piso mínimo da ANTT com mapa da rota e estimativa de pedágios a partir de dados abertos e tarifas oficiais.","Painel privado com jornadas ao vivo, histórico de viagens e rotas dos usuários do aplicativo.","Formulários de cotação e contato validados com Zod no cliente e no servidor, com limite de requisições.","Testes unitários, end-to-end e de acessibilidade com Vitest, Playwright e axe."]
     },
     challenges: {
       en: 'Give a regional logistics company a fast, credible web presence that turns visitors into quote requests on any device.',
@@ -107,31 +111,29 @@ export const projectsData: Project[] = [
     }
   },
   {
-    id: 'gvv-parana', slug: 'gvv-parana',
-    image: '/images/projects/gvv-parana.webp',
-    imageAlt: { en: 'GVV Paraná storefront homepage presenting sofas, mattresses and the shopping cart', pt: 'Página inicial da loja GVV Paraná com sofás, colchões e carrinho de compras' },
-    title: { en: 'GVV Paraná', pt: 'GVV Paraná' },
+    id: 'givova-app', slug: 'givova-app',
+    title: { en: 'Givova Mobile App', pt: 'Aplicativo Givova' },
     description: {
-      en: 'An online store for sofas and mattresses with a product catalog, cart, Mercado Pago checkout and an admin panel for products, stock and orders.',
-      pt: 'Loja online de sofás e colchões com catálogo de produtos, carrinho, checkout com Mercado Pago e painel administrativo de produtos, estoque e pedidos.'
+      en: "The Android app of Givova Transportes: tracking and quote screens, plus consent-based location sharing during shifts for authorized employees.",
+      pt: "O aplicativo Android da Givova Transportes: telas de rastreamento e cotação, além de compartilhamento de localização durante a jornada, com consentimento, para colaboradores autorizados."
     },
     longDescription: {
-      en: 'A full-stack e-commerce for GVV Paraná, a sofa and mattress store in Douradina, Paraná. The storefront offers a filterable catalog, product pages, cart and checkout. Payments go through Mercado Pago, and its webhooks are verified by signature before an order is updated. An admin area manages products, variants, stock and orders. Data lives in PostgreSQL through Prisma, product images in Supabase Storage, and the database is backed up to Amazon S3 by an automated GitHub Actions pipeline.',
-      pt: 'E-commerce full stack para a GVV Paraná, loja de sofás e colchões em Douradina, Paraná. A vitrine oferece catálogo com filtros, páginas de produto, carrinho e checkout. Os pagamentos passam pelo Mercado Pago, e os webhooks são verificados por assinatura antes de atualizar o pedido. Uma área administrativa gerencia produtos, variantes, estoque e pedidos. Os dados ficam no PostgreSQL via Prisma, as imagens no Supabase Storage, e o banco tem backup automatizado para o Amazon S3 com GitHub Actions.'
+      en: "Built with React Native and Expo in TypeScript. Employees sign in with accounts created by the administration and, when authorized and after consenting, share their location during a shift; a web dashboard protected by a second factor shows it. Authentication and data run on a self-hosted Supabase-compatible stack on Railway with PostgreSQL. The signed APK is distributed for internal use from the company website, with its SHA-256 published for verification.",
+      pt: "Desenvolvido com React Native e Expo em TypeScript. O colaborador entra com uma conta criada pela administração e, quando autorizado e após consentir, compartilha a localização durante a jornada; um painel web protegido por segundo fator a exibe. Autenticação e dados rodam em uma stack compatível com Supabase, no Railway, com PostgreSQL. O APK assinado é distribuído para uso interno pelo site da empresa, com o SHA-256 publicado para conferência."
     },
-    coverLabel: { en: 'Catalog → Checkout → Orders', pt: 'Catálogo → Checkout → Pedidos' },
-    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Supabase Storage', 'Mercado Pago', 'AWS S3', 'GitHub Actions', 'Vitest'],
-    coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Mercado Pago', 'AWS S3'],
-    categoryLabel: { en: 'E-commerce', pt: 'E-commerce' },
-    category: 'E-commerce', kind: 'professional', source: 'private', featured: true, status: 'live',
-    myRole: { en: 'Full-stack development, payments and infrastructure', pt: 'Desenvolvimento full stack, pagamentos e infraestrutura' },
+    coverLabel: { en: 'Consent → Shift → Monitor', pt: 'Consentimento → Jornada → Painel' },
+    technologies: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'Railway', 'Zod', 'Jest'],
+    coreTechnologies: ['React Native', 'Expo', 'TypeScript', 'PostgreSQL'],
+    categoryLabel: { en: 'Mobile App', pt: 'Aplicativo Móvel' },
+    category: 'Mobile', kind: 'professional', source: 'private', featured: true,
+    myRole: { en: 'Mobile, backend infrastructure and release', pt: 'Aplicativo, infraestrutura de backend e publicação' },
     highlights: {
-      en: ['Checkout with Mercado Pago and signature-verified payment webhooks.', 'Catalog with filters synced to the URL, product variants and stock control.', 'Admin sessions with hashed passwords, encrypted HTTP-only cookies and rate limiting.', 'Automated PostgreSQL backups to Amazon S3 through IAM OIDC, with no stored AWS keys.'],
-      pt: ['Checkout com Mercado Pago e webhooks de pagamento verificados por assinatura.', 'Catálogo com filtros sincronizados à URL, variantes de produto e controle de estoque.', 'Sessões administrativas com senhas criptografadas, cookies HTTP-only encriptados e limite de tentativas.', 'Backups automatizados do PostgreSQL para o Amazon S3 via IAM OIDC, sem chaves AWS armazenadas.']
+      en: ["Location sharing only for authorized employees, after consent, with defined retention and access audit.","Web monitor with role checks and TOTP second factor.","Backend stack provisioned as code on Railway, with verified backups.","Signed Android builds checked before release."],
+      pt: ["Localização compartilhada apenas por colaboradores autorizados, após consentimento, com retenção definida e auditoria de acesso.","Painel web com verificação de papéis e segundo fator TOTP.","Backend provisionado como código no Railway, com backups verificados.","Builds Android assinados e conferidos antes da publicação."]
     },
     challenges: {
-      en: "Connect a small store's purchasing journey to reliable payment confirmation, inventory and order management.",
-      pt: 'Conectar a jornada de compra de uma pequena loja a uma confirmação de pagamento confiável e à gestão de estoque e pedidos.'
+      en: "Give the operation visibility of drivers on duty while keeping tracking explicit, limited and auditable.",
+      pt: "Dar à operação visibilidade dos motoristas em jornada mantendo o rastreamento explícito, limitado e auditável."
     }
   },
   {
@@ -144,8 +146,8 @@ export const projectsData: Project[] = [
       pt: 'Sistema de negócio da Givova Transportes que acompanha cada pagamento da solicitação ao comprovante, com autenticação, permissões e fluxos operacionais.'
     },
     longDescription: {
-      en: 'Givova Pagamentos replaces scattered payment requests with one controlled workflow. Employees sign in with corporate accounts, administrators manage who can access what, and each payment moves through defined operational steps from request to proof of payment with a complete history. A Next.js frontend works with a Laravel backend and PostgreSQL, deployed across Railway and cPanel. Its workflows are being consolidated into the Payments module of Givova One. As an internal business system, its source code, endpoints and data are private.',
-      pt: 'O Givova Pagamentos substitui solicitações de pagamento dispersas por um único fluxo controlado. Os colaboradores entram com contas corporativas, administradores definem quem acessa o quê, e cada pagamento percorre etapas operacionais definidas, da solicitação ao comprovante, com histórico completo. Um frontend Next.js trabalha com um backend Laravel e PostgreSQL, implantados entre Railway e cPanel. Seus fluxos estão sendo consolidados no módulo de Pagamentos do Givova One. Por ser um sistema interno, o código-fonte, os endpoints e os dados são privados.'
+      en: "Givova Pagamentos replaces scattered payment requests with one controlled workflow for driver payments: request, review, correction, approval and proof of payment, with a complete history. It gained a driver and vehicle registry imported from spreadsheets, route and date filters, configurable payment splits and secure attachment previews. A Next.js frontend works with a Laravel API, Sanctum sessions and PostgreSQL, deployed across Railway and cPanel. It records payments made outside the system and has no bank integration. Its workflows were then rebuilt as the Payments module of Givova One.",
+      pt: "O Givova Pagamentos substitui solicitações dispersas por um fluxo controlado de pagamentos de motoristas: solicitação, análise, correção, aprovação e comprovante, com histórico completo. Ganhou cadastro de motoristas e veículos importado de planilhas, filtros por rota e data, divisão configurável do pagamento e pré-visualização segura de anexos. Um frontend Next.js trabalha com uma API Laravel, sessões Sanctum e PostgreSQL, implantados entre Railway e cPanel. O sistema registra pagamentos feitos fora dele e não tem integração bancária. Depois, seus fluxos foram reconstruídos como o módulo de Pagamentos do Givova One."
     },
     coverLabel: { en: 'Request → Payment → Receipt', pt: 'Solicitação → Pagamento → Comprovante' },
     technologies: ['Next.js', 'React', 'Laravel', 'PHP', 'PostgreSQL', 'Railway', 'cPanel'],
@@ -154,40 +156,12 @@ export const projectsData: Project[] = [
     category: 'Business Systems', kind: 'professional', source: 'private', featured: true, status: 'live',
     myRole: { en: 'Full-stack development, backend integrations and deployment', pt: 'Desenvolvimento full stack, integrações de backend e deploy' },
     highlights: {
-      en: ['Authentication with corporate accounts and administrator-managed access.', 'Authorization rules around each step of the payment workflow.', 'A complete, traceable history for every payment, from request to receipt.', 'Laravel backend and PostgreSQL integrated with the Next.js frontend.'],
-      pt: ['Autenticação com contas corporativas e acesso gerenciado por administradores.', 'Regras de autorização em cada etapa do fluxo de pagamento.', 'Histórico completo e rastreável de cada pagamento, da solicitação ao comprovante.', 'Backend Laravel e PostgreSQL integrados ao frontend Next.js.']
+      en: ["Role-based workflow for administration, logistics and finance, with a traceable history.","Driver and vehicle registry with spreadsheet import and idempotent route backfill.","Secure attachment previews and soft deletion of unpaid requests.","Same-origin gateway between the cPanel frontend and the API."],
+      pt: ["Fluxo por perfil para administração, logística e financeiro, com histórico rastreável.","Cadastro de motoristas e veículos com importação de planilha e preenchimento idempotente de rotas.","Pré-visualização segura de anexos e exclusão lógica de solicitações não pagas.","Gateway de mesma origem entre o frontend no cPanel e a API."]
     },
     challenges: {
       en: 'Give the operations and finance teams one traceable place to request, follow and prove payments.',
       pt: 'Dar às equipes de operação e financeiro um único lugar rastreável para solicitar, acompanhar e comprovar pagamentos.'
-    }
-  },
-  {
-    id: 'givova-coleta', slug: 'givova-coleta',
-    image: '/images/projects/givova-coleta.webp', imageKind: 'sanitized',
-    imageAlt: { en: 'Givova Coleta dashboard for stock, loads, scans and collector devices, with operational data blurred', pt: 'Painel do Givova Coleta com estoque, cargas, leituras e coletores, com dados operacionais desfocados' },
-    title: { en: 'Givova Coleta', pt: 'Givova Coleta' },
-    description: {
-      en: 'Offline-first barcode collection connecting legacy Windows CE handhelds to a FastAPI backend and a Next.js panel for stock, loads and shipments.',
-      pt: 'Coleta de códigos de barras com operação offline, conectando coletores Windows CE a um backend FastAPI e a um painel Next.js de estoque, cargas e expedições.'
-    },
-    longDescription: {
-      en: 'A C# WinForms client on .NET Compact Framework 3.5 collects scans on Windows CE handhelds. A durable local queue/journal preserves scans offline and synchronizes with a Python/FastAPI backend and PostgreSQL. A Next.js admin panel completes the system, bridging legacy equipment and modern business tools.',
-      pt: 'Um cliente C# WinForms em .NET Compact Framework 3.5 coleta leituras em dispositivos Windows CE. Uma fila e um registro local persistentes preservam os dados offline e sincronizam com um backend Python/FastAPI e PostgreSQL. Um painel administrativo Next.js completa o sistema, integrando equipamentos legados a ferramentas modernas de negócio.'
-    },
-    coverLabel: { en: 'Scan → Persist → Synchronize', pt: 'Coletar → Persistir → Sincronizar' },
-    technologies: ['C#', 'WinForms', '.NET Compact Framework 3.5', 'Windows CE', 'Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'TypeScript'],
-    coreTechnologies: ['FastAPI', 'PostgreSQL', 'C#', 'Windows CE', 'Next.js'],
-    categoryLabel: { en: 'Collection Management System', pt: 'Sistema de Gestão de Coletas' },
-    category: 'Systems Integration', kind: 'professional', source: 'private', featured: true, status: 'live',
-    myRole: { en: 'Client, backend and admin panel development', pt: 'Desenvolvimento do cliente, backend e painel administrativo' },
-    highlights: {
-      en: ['Offline-first operation with a durable local scan queue/journal.', 'Synchronization and idempotency to handle retries without duplicate processing.', 'Integration with legacy handhelds over unreliable connections.'],
-      pt: ['Operação offline com fila e registro local persistentes de leituras.', 'Sincronização e idempotência para lidar com novas tentativas sem processamento duplicado.', 'Integração de coletores legados em conexões instáveis.']
-    },
-    challenges: {
-      en: 'Keep collected data reliable when connectivity is intermittent and the client runs on constrained legacy devices.',
-      pt: 'Manter a confiabilidade dos dados com conectividade intermitente e um cliente executado em dispositivos legados com recursos limitados.'
     }
   },
   {
@@ -196,26 +170,181 @@ export const projectsData: Project[] = [
     imageAlt: { en: 'Givova IT support home page with ticket creation and tracking options', pt: 'Página inicial do suporte de TI da Givova com abertura e acompanhamento de chamados' },
     title: { en: 'Givova Suporte', pt: 'Givova Suporte' },
     description: {
-      en: 'An internal support platform that brings IT requests, technician workflows and status tracking into one place.',
-      pt: 'Plataforma interna que reúne solicitações de TI, fluxo de trabalho dos técnicos e acompanhamento de chamados.'
+      en: "The IT help desk of Givova Transportes: employees open and follow tickets without a login, and technicians work a queue with statuses, messages and alerts.",
+      pt: "A central de chamados de TI da Givova Transportes: colaboradores abrem e acompanham chamados sem login, e os técnicos atendem uma fila com situações, mensagens e alertas."
     },
     longDescription: {
-      en: 'Built for Givova Transportes operations, the system organizes ticket creation and tracking through an authenticated platform with a dedicated IT technician area. A FastAPI backend with SQLAlchemy, Alembic migrations and Pydantic validation serves a Next.js frontend, and notifications and automatic status updates keep employees informed as requests move through the workflow. Its features are being consolidated into the IT Support module of Givova One.',
-      pt: 'Desenvolvido para a operação da Givova Transportes, o sistema organiza a abertura e o acompanhamento de chamados em uma plataforma autenticada com área dedicada aos técnicos de TI. Um backend FastAPI com SQLAlchemy, migrações Alembic e validação Pydantic atende um frontend Next.js, e notificações e atualizações automáticas de status mantêm os colaboradores informados durante o atendimento. Seus recursos estão sendo consolidados no módulo de Suporte TI do Givova One.'
+      en: "Employees pick the problem type, optionally paste a screenshot and receive a protocol and a private key to follow the ticket. Technicians sign in to a queue with indicators, filters and new-ticket alerts, take ownership and message the requester. The first version used FastAPI; I migrated it to a NestJS API on Node.js with PostgreSQL, a statically exported Next.js frontend and a PHP same-origin proxy on cPanel, with a verified database transfer. Its features were also rebuilt as the IT Support module of Givova One.",
+      pt: "O colaborador escolhe o tipo de problema, pode colar um print e recebe um protocolo e uma chave privada para acompanhar o chamado. O técnico entra em uma fila com indicadores, filtros e alerta de novos chamados, assume o atendimento e envia mensagens a quem pediu. A primeira versão usava FastAPI; migrei para uma API NestJS em Node.js com PostgreSQL, um frontend Next.js exportado estaticamente e um proxy PHP de mesma origem no cPanel, com transferência de banco verificada. Seus recursos também foram reconstruídos como o módulo Suporte TI do Givova One."
     },
     coverLabel: { en: 'Requests → Workflow → Resolution', pt: 'Solicitações → Atendimento → Resolução' },
-    technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic', 'PostgreSQL', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-    coreTechnologies: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Next.js'],
+    technologies: ['TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Next.js', 'React', 'Tailwind CSS', 'PHP', 'Docker', 'Railway', 'cPanel'],
+    coreTechnologies: ['NestJS', 'PostgreSQL', 'Next.js', 'PHP'],
     categoryLabel: { en: 'IT Support System', pt: 'Sistema de Suporte de TI' },
     category: 'Business Systems', kind: 'professional', source: 'private', featured: true, status: 'live',
-    myRole: { en: 'Software development', pt: 'Desenvolvimento de software' },
+    myRole: { en: 'Development, API migration and deployment', pt: 'Desenvolvimento, migração da API e deploy' },
     highlights: {
-      en: ['Ticket creation, tracking and a dedicated technician area.', 'Authentication, notifications and automatic status updates.', 'Database migrations with Alembic and validated API contracts with Pydantic.'],
-      pt: ['Abertura e acompanhamento de chamados com área dedicada aos técnicos.', 'Autenticação, notificações e atualizações automáticas de status.', 'Migrações de banco com Alembic e contratos de API validados com Pydantic.']
+      en: ["Ticket access key kept in the URL fragment and sent only in a request header.","Concurrent actions serialized with row locks in PostgreSQL.","Staged migration from FastAPI to NestJS with a read-only database report and verified transfer.","Containerized API on a private network behind a proxy with a route allow-list."],
+      pt: ["Chave de acesso do chamado no fragmento da URL, enviada apenas em cabeçalho.","Ações concorrentes serializadas com bloqueio de linha no PostgreSQL.","Migração em etapas de FastAPI para NestJS, com relatório somente leitura e transferência verificada do banco.","API em contêiner em rede privada, atrás de um proxy com lista de rotas permitidas."]
     },
     challenges: {
       en: 'Organize internal IT support around a traceable workflow and clear communication with employees.',
       pt: 'Organizar o suporte interno de TI com um fluxo rastreável e comunicação clara com os colaboradores.'
+    }
+  },
+  {
+    id: 'givova-monitoring', slug: 'givova-monitoring',
+    title: { en: 'PC Monitoring', pt: 'Monitoramento de PCs' },
+    description: {
+      en: "Internal tool for the IT team to follow the health of the company's computers through a Windows agent and a web dashboard.",
+      pt: "Ferramenta interna para a TI acompanhar a saúde dos computadores da empresa por meio de um agente Windows e um painel web."
+    },
+    longDescription: {
+      en: "A Python agent reports processor, memory, disk and network data to a Flask API, which raises alerts and feeds a dashboard organized by department. The agent gained a one-click installer, supervised auto-update with staged rollout and corporate usage policies. The project was developed in a collaborative repository.",
+      pt: "Um agente Python envia dados de processador, memória, disco e rede para uma API Flask, que gera alertas e alimenta um painel organizado por setor. O agente ganhou instalador de um clique, atualização automática supervisionada com liberação gradual e políticas corporativas de uso. O projeto foi desenvolvido em um repositório colaborativo."
+    },
+    coverLabel: { en: 'Agent → Telemetry → Alerts', pt: 'Agente → Telemetria → Alertas' },
+    technologies: ['Python', 'Flask', 'PostgreSQL', 'JavaScript', 'Docker', 'Railway'],
+    coreTechnologies: ['Python', 'Flask', 'PostgreSQL', 'Docker'],
+    categoryLabel: { en: 'IT Operations', pt: 'Operação de TI' },
+    category: 'Infrastructure', kind: 'professional', featured: true,
+    myRole: { en: 'Development of the agent, API and dashboard, and deployment', pt: 'Desenvolvimento do agente, da API e do painel, e deploy' },
+    highlights: {
+      en: ["Authenticated telemetry ingestion with alerts and configurable retention.","Windows installer, scheduled service and canary rollout of new agent versions.","Agent releases stored in object storage and delivered through signed URLs."],
+      pt: ["Ingestão autenticada de telemetria com alertas e retenção configurável.","Instalador Windows, serviço agendado e liberação gradual de novas versões do agente.","Versões do agente em armazenamento de objetos, entregues por URLs assinadas."]
+    },
+    challenges: {
+      en: "Spot failing machines early across departments without visiting each one.",
+      pt: "Identificar cedo máquinas com problema em vários setores sem precisar ir até cada uma."
+    }
+  },
+  {
+    id: 'gvv-parana', slug: 'gvv-parana',
+    image: '/images/projects/gvv-parana.webp',
+    imageAlt: { en: 'GVV Paraná storefront homepage presenting sofas, mattresses and the shopping cart', pt: 'Página inicial da loja GVV Paraná com sofás, colchões e carrinho de compras' },
+    title: { en: 'GVV Paraná', pt: 'GVV Paraná' },
+    description: {
+      en: 'An online store for sofas and mattresses with a product catalog, cart, Mercado Pago checkout and an admin panel for products, stock and orders.',
+      pt: 'Loja online de sofás e colchões com catálogo de produtos, carrinho, checkout com Mercado Pago e painel administrativo de produtos, estoque e pedidos.'
+    },
+    longDescription: {
+      en: 'A full-stack e-commerce for GVV Paraná, a sofa and mattress store in Douradina, Paraná. The storefront offers a filterable catalog, product pages, cart and checkout. Payments go through Mercado Pago, and its webhooks are verified by signature before an order is updated. An admin area manages products, variants, stock and orders. Data lives in PostgreSQL through Prisma, product images are managed in the admin, it publishes a Google Merchant product feed, and the database is backed up to Amazon S3 by an automated GitHub Actions pipeline.',
+      pt: 'E-commerce full stack para a GVV Paraná, loja de sofás e colchões em Douradina, Paraná. A vitrine oferece catálogo com filtros, páginas de produto, carrinho e checkout. Os pagamentos passam pelo Mercado Pago, e os webhooks são verificados por assinatura antes de atualizar o pedido. Uma área administrativa gerencia produtos, variantes, estoque e pedidos. Os dados ficam no PostgreSQL via Prisma, as imagens são gerenciadas no painel, há um feed de produtos para o Google Merchant, e o banco tem backup automatizado para o Amazon S3 com GitHub Actions.'
+    },
+    coverLabel: { en: 'Catalog → Checkout → Orders', pt: 'Catálogo → Checkout → Pedidos' },
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Supabase Storage', 'Mercado Pago', 'AWS S3', 'GitHub Actions', 'Vitest'],
+    coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Mercado Pago', 'AWS S3'],
+    categoryLabel: { en: 'E-commerce', pt: 'E-commerce' },
+    category: 'E-commerce', kind: 'professional', source: 'private', featured: false,
+    myRole: { en: 'Full-stack development, payments and infrastructure', pt: 'Desenvolvimento full stack, pagamentos e infraestrutura' },
+    highlights: {
+      en: ['Checkout with Mercado Pago and signature-verified payment webhooks.', 'Catalog with filters synced to the URL, product variants and stock control.', 'Admin sessions with hashed passwords, encrypted HTTP-only cookies and rate limiting.', 'Automated PostgreSQL backups to Amazon S3 through IAM OIDC, with no stored AWS keys.'],
+      pt: ['Checkout com Mercado Pago e webhooks de pagamento verificados por assinatura.', 'Catálogo com filtros sincronizados à URL, variantes de produto e controle de estoque.', 'Sessões administrativas com senhas criptografadas, cookies HTTP-only encriptados e limite de tentativas.', 'Backups automatizados do PostgreSQL para o Amazon S3 via IAM OIDC, sem chaves AWS armazenadas.']
+    },
+    challenges: {
+      en: "Connect a small store's purchasing journey to reliable payment confirmation, inventory and order management.",
+      pt: 'Conectar a jornada de compra de uma pequena loja a uma confirmação de pagamento confiável e à gestão de estoque e pedidos.'
+    }
+  },
+  {
+    id: 'givova-coleta', slug: 'givova-coleta',
+    image: '/images/projects/givova-coleta.webp', imageKind: 'sanitized',
+    imageAlt: { en: 'Givova Coleta dashboard for stock, loads, scans and collector devices, with operational data blurred', pt: 'Painel do Givova Coleta com estoque, cargas, leituras e coletores, com dados operacionais desfocados' },
+    title: { en: 'Givova Coleta', pt: 'Givova Coleta' },
+    description: {
+      en: "Offline-first barcode collection for stock and load dispatch, running in the browser on Android collectors, phones and desktops, with a FastAPI backend.",
+      pt: "Coleta de códigos de barras para estoque e expedição de cargas, com operação offline, no navegador de coletores Android, celulares e computadores, e backend FastAPI."
+    },
+    longDescription: {
+      en: "NF-e XML files define the loads, scans build the stock and administrators dispatch. Every reading is saved on the device before any request and synchronized with an idempotent id, so retries never count twice. The first client was a C# application for Windows CE handhelds; it was later replaced by an installable web collector (PWA) deployed with the Next.js admin panel, on a FastAPI, SQLAlchemy and PostgreSQL backend.",
+      pt: "Arquivos XML de NF-e definem as cargas, as leituras formam o estoque e os administradores fazem a expedição. Cada leitura é salva no aparelho antes de qualquer requisição e sincronizada com um identificador idempotente, para que novas tentativas não contem em dobro. O primeiro cliente era uma aplicação C# para coletores Windows CE; depois foi substituído por um coletor web instalável (PWA), publicado junto do painel Next.js, sobre um backend FastAPI, SQLAlchemy e PostgreSQL."
+    },
+    coverLabel: { en: 'Scan → Persist → Synchronize', pt: 'Coletar → Persistir → Sincronizar' },
+    technologies: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'C#', 'Windows CE'],
+    coreTechnologies: ['FastAPI', 'PostgreSQL', 'Next.js', 'C#'],
+    categoryLabel: { en: 'Collection Management System', pt: 'Sistema de Gestão de Coletas' },
+    category: 'Systems Integration', kind: 'professional', source: 'private', featured: false, status: 'live',
+    myRole: { en: 'Client, backend and admin panel development', pt: 'Desenvolvimento do cliente, backend e painel administrativo' },
+    highlights: {
+      en: ["Offline queue in IndexedDB; nothing is confirmed before being stored on the device.","Idempotent synchronization with a unique scan id enforced by the server.","Keyboard-wedge scanners, camera reading or typing on the same screen.","Migration path from a legacy Windows CE client to the web collector."],
+      pt: ["Fila offline em IndexedDB; nada é confirmado antes de ser salvo no aparelho.","Sincronização idempotente com identificador único de leitura garantido pelo servidor.","Leitor físico, câmera ou digitação na mesma tela.","Transição de um cliente Windows CE legado para o coletor web."]
+    },
+    challenges: {
+      en: 'Keep collected data reliable when connectivity is intermittent and the client runs on constrained legacy devices.',
+      pt: 'Manter a confiabilidade dos dados com conectividade intermitente e um cliente executado em dispositivos legados com recursos limitados.'
+    }
+  },
+  {
+    id: 'vmtech', slug: 'vmtech',
+    image: '/images/projects/vmtech/home.webp', imageKind: 'published',
+    screens: [
+      { src: '/images/projects/vmtech/home.webp', width: 1440, height: 810, title: {"en":"Home","pt":"Página inicial"}, alt: {"en":"Soluções VMTech homepage: custom systems and automations, with an order tracking example","pt":"Página inicial da Soluções VMTech: sistemas e automações sob medida, com um exemplo de acompanhamento de pedido"} },
+      { src: '/images/projects/vmtech/demos.webp', width: 1440, height: 810, title: {"en":"Interactive demos","pt":"Demonstrações interativas"}, alt: {"en":"CRM demo with a pipeline of fictitious companies","pt":"Demonstração de CRM com um funil de empresas fictícias"} },
+      { src: '/images/projects/vmtech/solutions.webp', width: 1440, height: 810, title: {"en":"Solutions","pt":"Soluções"}, alt: {"en":"List of the five solution areas","pt":"Lista das cinco áreas de solução"} },
+      { src: '/images/projects/vmtech/cases.webp', width: 1440, height: 810, title: {"en":"Selected projects","pt":"Projetos selecionados"}, alt: {"en":"Selected project case studies on the site","pt":"Estudos de caso de projetos selecionados no site"} }
+    ],
+    imageAlt: { en: 'Soluções VMTech homepage', pt: 'Página inicial da Soluções VMTech' },
+    title: { en: 'Soluções VMTech', pt: 'Soluções VMTech' },
+    description: {
+      en: "My own software engineering initiative: a site where small businesses try interactive demos and request a custom system or automation.",
+      pt: "Minha iniciativa própria de engenharia de software: um site em que pequenos negócios experimentam demonstrações e pedem um sistema ou automação sob medida."
+    },
+    longDescription: {
+      en: "Soluções VMTech is how I offer digital solutions, with me directly responsible for diagnosis and development. It has six interactive demos with fictitious data (CRM, inventory, finance, orders, automation and support), case studies, a request form stored in a database and a private panel to follow each request. It runs on Cloudflare Workers with the D1 database.",
+      pt: "A Soluções VMTech é como ofereço soluções digitais, sendo eu o responsável direto pelo diagnóstico e pelo desenvolvimento. Tem seis demonstrações interativas com dados fictícios (CRM, estoque, financeiro, pedidos, automação e atendimento), estudos de caso, um formulário de solicitação gravado em banco e um painel privado para acompanhar cada pedido. Roda em Cloudflare Workers com o banco D1."
+    },
+    coverLabel: { en: 'Demo → Request → Follow-up', pt: 'Demonstração → Solicitação → Acompanhamento' },
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers', 'Cloudflare D1', 'Framer Motion'],
+    coreTechnologies: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Cloudflare D1'],
+    categoryLabel: { en: 'Digital Solutions', pt: 'Soluções Digitais' },
+    category: 'Product', kind: 'personal', source: 'private', featured: true, status: 'live', year: 2026,
+    demoUrl: 'https://solucoes.vmtech.workers.dev/',
+    myRole: {
+      en: "Founder and sole developer: product, design, development and infrastructure",
+      pt: "Responsável único: produto, design, desenvolvimento e infraestrutura"
+    },
+    highlights: {
+      en: ["Six interactive demos that run in the browser with fictitious data.","Request form with server validation, spam trap, rate limiting and duplicate protection.","Private panel with filters, status, notes and history, behind signed short-lived sessions and CSRF protection.","Serverless deployment with versioned D1 migrations, in Portuguese and English."],
+      pt: ["Seis demonstrações interativas que rodam no navegador com dados fictícios.","Formulário com validação no servidor, armadilha contra spam, limite de envios e proteção contra duplicidade.","Painel privado com filtros, situação, notas e histórico, com sessões assinadas de curta duração e proteção CSRF.","Deploy serverless com migrações D1 versionadas, em português e inglês."]
+    },
+    challenges: {
+      en: "Show a business owner what a custom system would do before any contract, and receive the request safely.",
+      pt: "Mostrar ao dono de um negócio o que um sistema sob medida faria antes de qualquer contrato, e receber o pedido com segurança."
+    }
+  },
+  {
+    id: 'guessword', slug: 'guessword',
+    image: '/images/projects/guessword/dashboard.webp', imageKind: 'demo',
+    screens: [
+      { src: '/images/projects/guessword/dashboard.webp', width: 1440, height: 810, title: {"en":"Dashboard","pt":"Painel"}, alt: {"en":"GuessWord dashboard with current level, pending reviews and a demonstration account","pt":"Painel do GuessWord com nível atual, revisões pendentes e uma conta de demonstração"} },
+      { src: '/images/projects/guessword/study.webp', width: 1440, height: 810, title: {"en":"Study and feedback","pt":"Estudo e retorno"}, alt: {"en":"Exercise feedback with meaning, example sentence and next review date","pt":"Retorno de um exercício com significado, frase de exemplo e data da próxima revisão"} },
+      { src: '/images/projects/guessword/vocabulary.webp', width: 1440, height: 810, title: {"en":"Vocabulary","pt":"Vocabulário"}, alt: {"en":"Vocabulary catalog with level and word class filters","pt":"Catálogo de vocabulário com filtros por nível e classe gramatical"} },
+      { src: '/images/projects/guessword/progress.webp', width: 1440, height: 810, title: {"en":"Progress","pt":"Progresso"}, alt: {"en":"Progress page with level coverage and study statistics","pt":"Página de progresso com cobertura do nível e estatísticas de estudo"} }
+    ],
+    imageAlt: { en: 'GuessWord dashboard', pt: 'Painel do GuessWord' },
+    title: { en: 'GuessWord', pt: 'GuessWord' },
+    description: {
+      en: "A vocabulary learning app for Portuguese speakers studying English, with CEFR levels, typed recall and spaced review.",
+      pt: "Aplicativo de vocabulário para quem fala português e estuda inglês, com níveis CEFR, resposta digitada e revisão espaçada."
+    },
+    longDescription: {
+      en: "Version 2 rebuilds GuessWord as a study product on Next.js 16. A curated catalog of 600 words from A1 to C2 carries pronunciation, translation and examples. The learner types each answer, the server decides what counts as known and when a level unlocks, and schedules the next review. Accounts use Better Auth, and data lives in Neon PostgreSQL through Drizzle ORM. Version 2 is in development; the public deployment still serves version 1, built with a Laravel backend.",
+      pt: "A versão 2 reconstrói o GuessWord como um produto de estudo em Next.js 16. Um catálogo curado de 600 palavras, do A1 ao C2, traz pronúncia, tradução e exemplos. A pessoa digita cada resposta, o servidor decide o que conta como conhecido e quando um nível é liberado, e agenda a próxima revisão. As contas usam Better Auth e os dados ficam no Neon PostgreSQL via Drizzle ORM. A versão 2 está em desenvolvimento; a publicação atual ainda serve a versão 1, feita com backend Laravel."
+    },
+    coverLabel: { en: 'Learn → Answer → Review', pt: 'Aprender → Responder → Revisar' },
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'Better Auth', 'Zod', 'Vitest', 'Playwright', 'Laravel'],
+    coreTechnologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Better Auth'],
+    categoryLabel: { en: 'Language Learning Product', pt: 'Produto de Estudo de Inglês' },
+    category: 'EdTech', kind: 'personal', source: 'open', featured: true, status: 'in-progress', year: 2026,
+    githubUrl: 'https://github.com/Vituinho/GuessWord/tree/feat/guessword-v2-foundation',
+    myRole: { en: 'Product, design and full-stack development', pt: 'Produto, design e desenvolvimento full stack' },
+    highlights: {
+      en: ["Levels and progress decided on the server: a word is known after two correct answers in a row, and 80% unlocks the next level.","Attempt, progress, review schedule and level updated in one transaction, with idempotent attempts.","Spaced review queue, favorites, private lists and progress analytics aggregated in PostgreSQL.","Rate limits persisted in the database and the user always taken from the session.","Domain tests with Vitest and browser journeys with Playwright."],
+      pt: ["Níveis e progresso decididos no servidor: a palavra é conhecida após dois acertos seguidos, e 80% liberam o nível seguinte.","Tentativa, progresso, agenda de revisão e nível atualizados em uma única transação, com tentativas idempotentes.","Fila de revisão espaçada, favoritos, listas privadas e análises de progresso agregadas no PostgreSQL.","Limites de requisição persistidos no banco e usuário sempre obtido da sessão.","Testes de domínio com Vitest e jornadas de navegador com Playwright."]
+    },
+    challenges: {
+      en: "Turn a guessing game into a study routine whose progress can be trusted.",
+      pt: "Transformar um jogo de adivinhação em uma rotina de estudo com progresso confiável."
     }
   },
   {
@@ -236,7 +365,7 @@ export const projectsData: Project[] = [
     coreTechnologies: ['TypeScript', 'Node.js', 'Fastify', 'WebSocket', 'PostgreSQL'],
     categoryLabel: { en: 'Realtime Multiplayer Game', pt: 'Jogo Multiplayer em Tempo Real' },
     category: 'Realtime Systems', kind: 'personal', source: 'public', featured: true,
-    githubUrl: 'https://github.com/Vituinho/KeyForge',
+    githubUrl: 'https://github.com/Vituinho/KeyForge', demoUrl: 'https://key-forge-khaki.vercel.app',
     myRole: { en: 'Full-stack development and realtime backend', pt: 'Desenvolvimento full stack e backend em tempo real' },
     highlights: {
       en: ['Server-authoritative combat: clients never report damage or winners.', 'Deterministic, seed-synchronized word sequences for fair matches.', 'Anti-cheat checks with monotonic progress, seed validation and WPM limits.', 'Matchmaking queue, private rooms and a 15-second reconnection grace period.'],
@@ -282,31 +411,29 @@ export const projectsData: Project[] = [
     }
   },
   {
-    id: 'guessword', slug: 'guessword',
-    title: { en: 'GuessWord', pt: 'GuessWord' },
+    id: 'trippath', slug: 'trippath',
+    title: { en: 'TripPath', pt: 'TripPath' },
     description: {
-      en: 'A word guessing game with authentication, internationalization and a Laravel backend.',
-      pt: 'Jogo de adivinhação de palavras com autenticação, internacionalização e backend Laravel.'
+      en: "Travel discovery and planning with itineraries, budget estimates and trip comparison.",
+      pt: "Descoberta e planejamento de viagens com roteiros, estimativa de orçamento e comparação."
     },
     longDescription: {
-      en: 'GuessWord combines a Next.js frontend with a Laravel API. An earlier personal project focused on application organization, authentication, responsive design and internationalization.',
-      pt: 'O GuessWord combina um frontend Next.js com uma API Laravel. Um projeto pessoal anterior com foco em organização da aplicação, autenticação, design responsivo e internacionalização.'
+      en: "A planner over a catalog of cities, attractions and routes, where one cost engine serves itineraries, budget finder, optimization and comparison. Trips autosave to PostgreSQL through Prisma, with costs recalculated on the server, live exchange rates and interactive maps. Prices are estimates, not reservations.",
+      pt: "Um planejador sobre um catálogo de cidades, atrações e rotas, em que um único motor de custos atende roteiros, busca por orçamento, otimização e comparação. As viagens são salvas automaticamente no PostgreSQL via Prisma, com custos recalculados no servidor, câmbio atualizado e mapas interativos. Os preços são estimativas, não reservas."
     },
-    image: '/images/projects/guessword.jpg',
-    imageAlt: { en: 'GuessWord recall arena with a fill-in-the-blank English sentence', pt: 'Arena do GuessWord com uma frase em inglês para completar' },
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel'],
-    categoryLabel: { en: 'Full-stack Game', pt: 'Jogo Full Stack' },
-    category: 'Full Stack', kind: 'personal', source: 'public',
-    githubUrl: 'https://github.com/Vituinho/GuessWord',
-    featured: false, status: 'completed', year: 2026,
-    myRole: { en: 'Full Stack Developer', pt: 'Desenvolvedor Full Stack' },
+    coverLabel: { en: 'Discover → Plan → Compare', pt: 'Descobrir → Planejar → Comparar' },
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Zod'],
+    categoryLabel: { en: 'Full-stack Web App', pt: 'Aplicação Web Full Stack' },
+    category: 'Full Stack', kind: 'personal', source: 'open', featured: false, status: 'completed', year: 2026,
+    githubUrl: 'https://github.com/Vituinho/TripPath',
+    myRole: { en: 'Full-stack development', pt: 'Desenvolvimento full stack' },
     highlights: {
-      en: ['Next.js frontend integrated with Laravel.', 'Responsive interface and internationalization.', 'Authentication and application structure.'],
-      pt: ['Frontend Next.js integrado ao Laravel.', 'Interface responsiva e internacionalização.', 'Autenticação e estrutura da aplicação.']
+      en: ["One cost engine shared by every planning view.","Server-side recalculation and protection against older revisions overwriting newer ones.","External providers behind interfaces with timeouts and offline fallback."],
+      pt: ["Um único motor de custos para todas as telas de planejamento.","Recálculo no servidor e proteção para que revisões antigas não sobrescrevam as novas.","Provedores externos atrás de interfaces com tempo limite e alternativa local."]
     },
     challenges: {
-      en: 'Structure a complete application and integrate frontend and backend.',
-      pt: 'Estruturar uma aplicação completa e integrar frontend e backend.'
+      en: "Keep estimates consistent across several ways of planning the same trip.",
+      pt: "Manter as estimativas consistentes entre várias formas de planejar a mesma viagem."
     }
   },
   {

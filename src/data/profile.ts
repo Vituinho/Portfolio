@@ -5,16 +5,16 @@ export const profileData: ProfileInfo = {
   title: { en: 'Software Engineer', pt: 'Engenheiro de Software' },
   age: 17,
   shortIntro: {
-    en: 'I build enterprise systems, APIs and cloud infrastructure for logistics, finance and e-commerce.',
-    pt: 'Desenvolvo sistemas corporativos, APIs e infraestrutura em nuvem para logística, finanças e e-commerce.'
+    en: 'I build business systems and my own digital products, from data modeling and APIs to interface, tests and deployment.',
+    pt: 'Desenvolvo sistemas empresariais e produtos digitais próprios, da modelagem de dados e APIs à interface, testes e publicação.'
   },
   bio: {
-    en: "I'm a 17-year-old Software Engineer from Brazil specializing in backend and full-stack development of enterprise systems for logistics, finance and e-commerce, with experience in modular architecture, REST APIs, security, cloud infrastructure and automated testing. I work mainly with TypeScript, Node.js, NestJS, Python, FastAPI and PostgreSQL, delivering with Docker, CI/CD and AWS.",
-    pt: 'Sou um Engenheiro de Software brasileiro de 17 anos, com atuação em backend e desenvolvimento full stack de sistemas corporativos de logística, finanças e e-commerce, e experiência em arquitetura modular, APIs REST, segurança, infraestrutura em nuvem e testes automatizados. Trabalho principalmente com TypeScript, Node.js, NestJS, Python, FastAPI e PostgreSQL, com entrega via Docker, CI/CD e AWS.'
+    en: "I'm a 17-year-old Software Engineer from Brazil focused on backend and full-stack development, with practical experience in systems for logistics, finance and e-commerce: modular architecture, REST APIs, security, automation, cloud infrastructure and automated testing. I work mainly with TypeScript, Node.js, NestJS, React, Next.js, Python, PHP/Laravel and PostgreSQL, delivering with Docker, CI/CD, AWS and Cloudflare.",
+    pt: 'Sou um Engenheiro de Software brasileiro de 17 anos, com foco em backend e desenvolvimento full stack e experiência prática em sistemas de logística, finanças e e-commerce: arquitetura modular, APIs REST, segurança, automação, infraestrutura em nuvem e testes automatizados. Trabalho principalmente com TypeScript, Node.js, NestJS, React, Next.js, Python, PHP/Laravel e PostgreSQL, com entrega via Docker, CI/CD, AWS e Cloudflare.'
   },
   story: {
-    en: "At Givova Transportes, I'm consolidating the company's logistics and administrative systems into Givova One, a modular platform with centralized authentication and permissions, and I build Givova Sign, its electronic signature platform. I also developed the corporate website and the GVV Paraná e-commerce.",
-    pt: 'Na Givova Transportes, estou consolidando os sistemas logísticos e administrativos da empresa no Givova One, uma plataforma modular com autenticação e permissões centralizadas, e desenvolvo o Givova Sign, sua plataforma de assinatura eletrônica. Também desenvolvi o site corporativo e o e-commerce GVV Paraná.'
+    en: "At Givova Transportes I developed systems used to run the business: a modular operations platform, driver payments, electronic signature, IT help desk, website and mobile app, along with user support and infrastructure. On my own, I build GuessWord, a vocabulary learning product, and Soluções VMTech, my initiative for custom digital solutions.",
+    pt: 'Na Givova Transportes desenvolvi sistemas usados na operação do negócio: plataforma modular de operações, pagamentos de motoristas, assinatura eletrônica, central de chamados, site e aplicativo móvel, além de suporte a usuários e infraestrutura. Por conta própria, desenvolvo o GuessWord, um produto de estudo de vocabulário, e a Soluções VMTech, minha iniciativa de soluções digitais sob medida.'
   },
   goals: {
     en: 'I want to keep growing as a backend and cloud engineer and build an international career, combining hands-on engineering with an understanding of how businesses operate.',
